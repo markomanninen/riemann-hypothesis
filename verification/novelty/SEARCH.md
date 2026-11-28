@@ -438,6 +438,174 @@ names in an entry, such as `PairGood`, are names of the Lean text.
 
 <!-- differences end -->
 
+## Entry 3 of the timeline and two folders of the Lean text
+
+This section leaves the literature and asks a question about the Lean text. The language model
+Claude, another model than the one that made the literature search, answered it on 29 November
+2026 by reading the note and searching the Lean text.
+
+The question comes from an interview. Numberphile published it on 27 November 2026 at
+<https://youtu.be/FMJrEzK1wz4>, and its guest is James Maynard, a number theorist at the
+University of Oxford. By YouTube's automatic transcript he says from 5:20 to 6:10 that
+"within this proof" of the Riemann hypothesis "there's a actually remarkably simple proof" of
+Deligne's work "using completely different and new ideas", and that the new proof of the
+Riemann hypothesis carries that simple proof into the setting of the integers. Deligne's work
+is the bound of Weil and Deligne. The bound says that each eigenvalue of the Frobenius map on
+the cohomology of degree n of a smooth projective variety over a field of q elements has the
+absolute value q^(n/2). Weil proved it for curves and Deligne for every dimension. The
+interview does not say whether "this proof" means the Lean text or the argument as the note
+describes it. This section asks whether the Lean text holds a proof of that bound, and whether
+it holds the identity of entry 3 of the timeline, which is the place where the note speaks of
+such a proof.
+
+The Lean text searched is the one in `src` of this repository. It is commit 611ce0b6301 of
+22 November of the public repository of the author, and every finding below holds for that
+commit alone.
+
+### What the note says
+
+The note names the proof once, in the text before its timeline, where the author writes of the
+time "when I had the qN = M^k + R sign-only proof of Weil and Deligne". Entry 3 of the timeline,
+dated 19 October, gives the same identity "using x1·x2 + · · · + xk−1·xk". The form is a sum of
+products of neighbouring variables, which the note calls the "path" quadric. A footnote gives
+the sum behind the identity. The sum runs over h and x1, …, xk, and its term is
+t(x1)·…·t(xk)·e_q(h·(x1·x2 + … + x(k−1)·xk)). The note does not say what the weight t is or
+whether q is prime.
+
+This section reads the identity as follows, with e_q an additive character modulo q. Summing
+over h first leaves q times a number N, the sum of t(x1)·…·t(xk) over the zeros of the form.
+The term with h = 0 is M^k, where M is the sum of the values of t. R is the sum of the other
+terms. Read this way the identity holds by the definition of its three letters, and the
+content lies in two statements of the footnote. The left side has "a definite sign from middle
+cohomology", and R is of "square-root-quality" "by iterating Parseval k times". The footnote
+ends "opposite signs meaning no cancellation of inverse roots, QED". The note gives no more of
+the argument than this, so this section does not judge whether the argument proves the bound.
+
+Entry 3 has a second half, the wish that N be automorphic through a theta function "on sixfold
+cover of GL5". The note states it as a wish.
+
+The note describes the identity as a stage on the way. Its second page says that the author
+had searched for a determinant "via analogy to the definite sign of the left-hand side of
+qN = M^k + R". The note says nowhere that the Lean text contains the identity or a proof of
+the bound.
+
+### How the Lean text was searched
+
+Three terms are needed. A compiled constant is anything that Lean has checked and stored under
+a name, and the Lean text has 1,550,842 of them. A source declaration is a constant that a file
+of `src` declares in its own words, and there are 836,456 of them. The others are helper
+constants that Lean makes. A theorem rests on a declaration when the declaration is reached
+from the theorem by following, step by step, the constants that each statement and proof
+mention. The table of the constants and of these mentions is the exact graph of
+[`../decl-graph`](../decl-graph).
+
+The search had two parts. The first part matched words against the names and the module names
+of all compiled constants. The words were Stepanov, quadric, Deligne, Weil bound, Kloosterman,
+Gauss sum, Parseval, Bertini, sixfold, path form, tridiagonal, Weil number, Frobenius together
+with eigenvalue or weight, and the names for sums of characters. The name Stepanov is among
+them because the note calls the whole argument "a descendant of Stepanov's". The second part
+matched patterns against the text of the 149,397 files of `src`. The patterns were a product
+of a variable at i and at i + 1 in several ways of writing the two indices in Lean, the strings `q * N` and `M ^ k + R`, and a product of the values of one function over
+the coordinates of a tuple in a file that also names a finite field or an additive character.
+Claude then read the files that the matches pointed to, about fifteen in all.
+
+### What the search found
+
+| Looked for | Found |
+|---|---|
+| the name Stepanov or sixfold | no constant |
+| the patterns for the sum of entry 3 and for the identity | no match that states the sum or the identity |
+| the word quadric | 117 source declarations. Claude read the names of all and the text of two files, which count the points of a quadric over a finite field, `card_quadric_sub_sq_le` and `card_quadric_unit`. Both treat a form with an invertible symmetric matrix and no weight, and both prove the count from Gauss sums, as textbooks on finite fields do. For even k and weight 1 the form of entry 3 has such a matrix, so the first theorem covers its count. Each theorem is used by one other theorem, on local densities of lattices, and neither lies under the nine steps. |
+| the names Weil and Deligne together | the definitions of representations of the Weil and Deligne kind and theorems on them. One is named `tridiagonal_weil_deligne`. Its statement speaks of triangular matrices, and it says that a representation with a finite image and triangular matrices can be made diagonal. It concerns no quadric. |
+| a theorem that bounds the eigenvalues of the Frobenius map on cohomology | none found. The one folder named after the Weil conjectures defines the question and proves nothing on it, as the next subsection says. |
+
+### The folder `src/Development/EtaleCohomology/WeilConjectures`
+
+Two theorems measure what the proof uses. `everyCharacter` is the theorem from which the five
+theorems of `Main.lean`, the final statements of the Lean text, follow in a few lines.
+`zero_free_all_of_green_v_win` is the theorem under which the nine steps of the commentary
+lie. It takes three premises, and the rest of what `everyCharacter` rests on proves those
+premises. The commentary calls those parts the supply branches.
+
+The folder holds 16 files and 59 source declarations. Its file `FermatCount.lean` defines an
+eigenvalue of the Frobenius map on ℓ-adic cohomology, `IsEig`, and a property `WtIn`, which
+says that the logarithms of the absolute values of the eigenvalues lie in a given set. It then
+defines a statement `Model`. `Model` says that the property for a smooth projective variety
+follows from the same property for a variety built from a complete intersection. `Model` is
+the definition of a statement, and the Lean text has no proof of it. No constant mentions
+`Model`. `WtIn` is mentioned by `Model` alone and `IsEig` by `WtIn` alone. No theorem of the
+Lean text can therefore speak of these eigenvalues through the definitions of this folder.
+
+`everyCharacter` rests on 48 of the 59 declarations and `zero_free_all_of_green_v_win` on
+none. The 11 that `everyCharacter` does not rest on are the ten definitions of
+`FermatCount.lean` and one small lemma. The 48 concern étale sheaves, such as the common
+refinement of two étale neighbourhoods, and the files that use them belong to étale cohomology
+and to Galois representations.
+
+### The folder `src/Development/WeilBound`
+
+The folder holds 6,798 files with 844,308 lines and 51,518 source declarations. Four of the
+lines begin a comment, so the files explain nothing in words. `everyCharacter` rests on 50,773
+of the declarations, and 745 are used by neither theorem. `zero_free_all_of_green_v_win`
+rests on 56,936 source declarations, and none of them lies in this folder. Everything that
+the proof uses of this folder therefore lies in the supply branches and nothing in the nine
+steps.
+
+| Theorem of a supply branch | What it supplies | Rests on, in this folder |
+|---|---|---:|
+| `galoisLocalGlobalStrong_recParameter` | `Row`, the existence of Galois representations | 26,963 |
+| `vwin_of_row` | `VWin`, a bound on lengths in Galois cohomology | 14,310 |
+| `hypotheses_nonempty_of_unramified_exponents_alt` | a record of 46 fields that the route takes as a premise | 6,814 |
+
+The table lists three theorems as examples. Their numbers overlap, because one declaration
+can serve several branches, and other theorems above them use the rest of the 50,773.
+
+The name of the folder does not refer to the bound of Weil and Deligne. Its three large parts
+are `CoreStatements` with 3,581 files, `RepresentationTheoryGL` with 2,422 and `ThetaLifts`
+with 780. The subfolders with the most files are named after automorphic kernels (852 files),
+the base change at the archimedean places (762), the proof of the formula of Siegel and Weil
+(635), the comparison of p-adic Hodge theory (521) and published theorems (519). One theorem
+of the folder is named `weil_bound`. It takes a statement `WeilConv` on the convergence of a
+theta integral as a premise and bounds the integral of the absolute value of a theta kernel by
+a power of a height. It concerns no character sum and no variety over a finite field. The
+folder may owe its name to that theorem or to the representation of Weil behind theta lifts,
+and the Lean text does not say. In the names of the folder the word Deligne stands for
+representations of the Weil and Deligne kind and for the theorem of Deligne and Ribet.
+
+### What follows
+
+The search found neither the identity of entry 3 nor a theorem on the eigenvalues of the
+Frobenius map in the Lean text of 22 November. The statement of the interview agrees with the
+words of the note, "sign-only proof of Weil and Deligne", and the Lean text does not confirm
+that the proof formalised in Lean contains such a proof. This section leaves the class of
+unit T3 as the literature search gave it. That class, A, is about the technique of the entry,
+the splitting of a weighted count by additive characters, and the answer compares it with
+Deligne's article of 1974.
+
+Four limits apply to this section.
+
+- The search went by words in names and by patterns in the text. A statement of the sum under
+  other names and in another notation would have escaped it, so "none found" does not mean
+  that none exists.
+- Claude read about fifteen files of the 149,397. Of the folder `WeilBound` it read the tree of
+  folders, the names of the declarations and six files.
+- The Lean text has 12,346 source declarations with Frobenius in a name or a module, and 2,202
+  of them lie under the nine steps. Claude read none of these through. Under the nine steps
+  lie also 11 declarations with Kloosterman and 7 with Gauss sum in the name. Claude read one
+  of each, and neither bounds a character sum by a square root. `norm_gaussSum_le` bounds the
+  Gauss sum of a character modulo a number by that number.
+- The second half of entry 3, the sixfold cover of GL5, was searched by the words sixfold and
+  GL5 alone. The 73 constants with GL5 in a name or a module were not read.
+
+The counts of the two folders come from the command below. The other counts come from the
+table of nodes of the exact graph and from `grep` over `src`, with the words and patterns
+named above.
+
+```
+python3 -I verification/novelty/folder.py Development.WeilBound everyCharacter zero_free_all_of_green_v_win
+python3 -I verification/novelty/folder.py Development.EtaleCohomology.WeilConjectures everyCharacter zero_free_all_of_green_v_win
+```
+
 ## Limits
 
 - One model made the classification in one run for each batch, and no second model has

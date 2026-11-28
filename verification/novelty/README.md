@@ -57,5 +57,6 @@ checked against.
 | `quotes.py` | downloads the cited sources and looks for each quote |
 | `metadata.py` | compares the authors, the title, the year, the place, the volume and the pages of each citation with its records in arXiv, Crossref and zbMATH |
 | `search.py` | writes the table of `SEARCH.md` from the answers |
+| `folder.py` | counts how many declarations of one folder of the Lean text a theorem rests on, for the section of `SEARCH.md` on entry 3 of the timeline |
 | `KNOWN.md`, `known.py`, `known.json` | the known results placed on the outline of the proof |
 | `ANCHORS.md` | 13 published techniques that the proof names, each with an opened source |
