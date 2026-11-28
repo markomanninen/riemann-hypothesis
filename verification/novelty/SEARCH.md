@@ -181,8 +181,10 @@ differs when it agrees with no record and differs from at least one.
 In all 79 citations with a record no field differs from every record. Most citations give no
 pages, so the pages were compared for 10 citations only.
 
-The tables describe the citations after four corrections, which the language model Claude made
-on 28 November 2026. As the model wrote them, the answers held 85 different citations, and
+The tables describe the citations after six changes, which the language model Claude made
+on 28 November 2026. Four of them are corrections, described in this section, and two complete a
+citation in which no field was wrong, those of Bost and of Chebyshev in the table of the five
+citations without a record below. As the model wrote them, the answers held 85 different citations, and
 three of them had a field that differed from every record. The file
 [`corrections.json`](../review/codex-novelty/corrections.json) holds the words of the model,
 the corrected words and the reason, and the answer files hold the corrected words.
@@ -236,8 +238,8 @@ field that they give.
 | Citation | Read against | Outcome |
 |---|---|---|
 | Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse, 1859, in the translation of Wilkins of 1998, unit 1.2 | the head of the opened file | The file gives the German title, Monatsberichte der Berliner Akademie, November 1859, and the translation as a preliminary version of December 1998. |
-| Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres, Astérisque 237, 1996, unit 2.3 | the cover page of the opened Numdam file and the record Zbl 0936.11042 | Both give Astérisque 237 of 1996. The citation leaves out that the text is exposé 795 of the Séminaire Bourbaki 1994/95 on pages 115 to 161, with the subtitle d'après D. Masser et G. Wüstholz. zbMATH holds the title in English, which is why the search by title missed the record. |
-| Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852, unit 2.3 | the Numdam record of the article | The record gives the same title, journal, volume and year, and adds the pages 366 to 390. It spells the author Tchebichef, as the journal printed the name. |
+| Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres, Séminaire Bourbaki 1994/95, exposé 795, Astérisque 237, 1996, unit 2.3 | the cover page of the opened Numdam file and the record Zbl 0936.11042 | Both give Astérisque 237 of 1996, exposé 795 of the Séminaire Bourbaki 1994/95, the pages 115 to 161 and the subtitle d'après D. Masser et G. Wüstholz. The model wrote only the volume and the year, and the citation was completed from these two sources. zbMATH holds the title in English, which is why the search by title missed the record. |
+| Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852, pp. 366–390, unit 2.3 | the Numdam record of the article | The record gives the same title, journal, volume and year, and the pages 366 to 390. The model wrote no pages, and the citation was completed from the record. It spells the author Tchebichef, as the journal printed the name. |
 | Milne, Algebraic Number Theory, version 3.08, 2020, unit 6.2 | the title page of the opened file | The title page gives Version 3.08, July 19, 2020. |
 | Kedlaya, von Mangoldt's formula, lecture notes of MIT 18.785, 2007, unit T5 | the head of the opened file | The head gives 18.785, Analytic Number Theory, MIT, spring 2007. |
 

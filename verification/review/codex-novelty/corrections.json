@@ -48,5 +48,29 @@
   "reason": "The answer to unit 3.1 cites the same book with the year 2007. The record Zbl 1142.11001 gives 2007 for the printed book, volume 97 of Cambridge Studies in Advanced Mathematics, and the Crossref record 10.1017/cbo9780511618314 gives 2006 and 2010. The owner of the repository chose 2007 for all three citations.",
   "date": "2026-11-28",
   "by": "Claude, at the request of the owner of the repository"
+ },
+ {
+  "file": "claims02.json",
+  "units": [
+   "2.3"
+  ],
+  "field": "citation",
+  "model_wrote": "Jean-Benoît Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres, Astérisque 237, 1996.",
+  "corrected_to": "Jean-Benoît Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres (d’après D. Masser et G. Wüstholz), Séminaire Bourbaki 1994/95, exposé 795, Astérisque 237, Société mathématique de France, 1996, pp. 115–161.",
+  "reason": "The cover page of the cited Numdam file SB_1994-1995__37__115_0 and the record Zbl 0936.11042 give the text as exposé 795 of the Séminaire Bourbaki 1994/95, on pages 115 to 161 of Astérisque 237, with the subtitle d'après D. Masser et G. Wüstholz. No field that the model wrote was wrong. The citation now carries the exposé, the subtitle, the publisher and the pages, in the form of the citation of unit 9.3.",
+  "date": "2026-11-28",
+  "by": "Claude, at the request of the owner of the repository"
+ },
+ {
+  "file": "claims02.json",
+  "units": [
+   "2.3"
+  ],
+  "field": "citation",
+  "model_wrote": "Pafnuty L. Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852.",
+  "corrected_to": "Pafnuty L. Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852, pp. 366–390.",
+  "reason": "The Numdam record JMPA_1852_1_17__366_0 gives the pages 366 to 390. No field that the model wrote was wrong. The record spells the author Tchebichef, as the journal printed the name, and the citation keeps the spelling Chebyshev.",
+  "date": "2026-11-28",
+  "by": "Claude, at the request of the owner of the repository"
  }
 ]

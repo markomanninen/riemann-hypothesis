@@ -59,7 +59,7 @@
     "class": "A",
     "nearest": [
       {
-        "citation": "Jean-Benoît Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres, Astérisque 237, 1996.",
+        "citation": "Jean-Benoît Bost, Périodes et isogénies des variétés abéliennes sur les corps de nombres (d’après D. Masser et G. Wüstholz), Séminaire Bourbaki 1994/95, exposé 795, Astérisque 237, Société mathématique de France, 1996, pp. 115–161.",
         "url": "https://www.numdam.org/article/SB_1994-1995__37__115_0.pdf",
         "locator": "Section 5.3.2, equation (5.23) and the estimates that follow.",
         "says": "Bost compares the Arakelov degree of a source bundle with a rank-weighted sum of maximal slopes and log norms for a filtered evaluation map in a proof of a period bound.",
@@ -73,7 +73,7 @@
         "quote": "We conclude this paper by applying the explicit formula of Theorem 7.1 to estimate ψ_C(x) and π_C(x)."
       },
       {
-        "citation": "Pafnuty L. Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852.",
+        "citation": "Pafnuty L. Chebyshev, Mémoire sur les nombres premiers, Journal de Mathématiques Pures et Appliquées 17, 1852, pp. 366–390.",
         "url": "https://www.numdam.org/item/JMPA_1852_1_17__366_0.pdf",
         "locator": "Sections II–III, equations (2)–(4), pp. 369–371.",
         "says": "Chebyshev identifies a sum over prime powers with the logarithm of a factorial and uses combinations of those identities to bound his prime-power counting function.",

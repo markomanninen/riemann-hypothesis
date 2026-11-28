@@ -437,11 +437,11 @@ READ = {
     "Jean-Benoît Bost, Périodes et isogénies": {
         "source": "the cover page of the opened Numdam file and the record Zbl 0936.11042",
         "agrees": True,
-        "note": "Both give Astérisque 237 of 1996. They add what the citation leaves out, that the text is exposé 795 of the Séminaire Bourbaki 1994/95 on pages 115 to 161, with the subtitle d'après D. Masser et G. Wüstholz. zbMATH holds the title in English, so the search by the French title did not find it."},
+        "note": "Both give Astérisque 237 of 1996, exposé 795 of the Séminaire Bourbaki 1994/95, the pages 115 to 161 and the subtitle d'après D. Masser et G. Wüstholz. The citation was completed with the last three on 28 November 2026. zbMATH holds the title in English, so the search by the French title did not find it."},
     "Pafnuty L. Chebyshev, Mémoire sur les nombres premiers": {
         "source": "the Numdam record JMPA_1852_1_17__366_0",
         "agrees": True,
-        "note": "The record gives the title, the Journal de Mathématiques Pures et Appliquées, volume 17, 1852, and adds the pages 366 to 390. It spells the author Tchebichef, as the journal printed the name."},
+        "note": "The record gives the title, the Journal de Mathématiques Pures et Appliquées, volume 17, 1852, and the pages 366 to 390, with which the citation was completed on 28 November 2026. It spells the author Tchebichef, as the journal printed the name."},
     "James S. Milne, Algebraic Number Theory": {
         "source": "the title page of the opened file at jmilne.org",
         "agrees": True,
