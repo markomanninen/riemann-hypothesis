@@ -272,14 +272,16 @@ function width(text, size, bold) {
 }
 function overlay() {
   octx.setTransform(dpr, 0, 0, dpr, 0, 0); octx.clearRect(0, 0, W, H);
+  const cap = M.caption ? captionLayout() : null;
   if (M.trail) trail();
-  if (M.showLabels) labels();
-  if (M.caption) caption();
+  // A caption owns the top of the plate, so the folder names start below its last line.
+  if (M.showLabels) labels(cap ? Math.max(84, cap.bottom + 14) : 8);
+  if (cap) for (const [text, y, size, bold, colour] of cap.lines) write(text, 22, y, size, bold, 'left', colour);
 }
 /* Folder names: the areas whose rings are large enough on screen, largest first, without overlaps. */
-function labels() {
-  // A caption owns the top of the plate and the height legend of the page its lower edge, so the names stay between them.
-  const cand = [], focal = H / (2 * TAN), tilt = Math.cos(cam.pol), big = 0.8 * Math.max(W, H), roof = M.caption ? 84 : 8, floor = fixed ? H - 8 : H - 48;
+function labels(roof) {
+  // The height legend of the page owns the lower edge, so the names stay above it.
+  const cand = [], focal = H / (2 * TAN), tilt = Math.cos(cam.pol), big = 0.8 * Math.max(W, H), floor = fixed ? H - 8 : H - 48;
   for (let i = 0; i < areas.length; i++) {
     const a = areas[i], p = project(a.x, a.y, 0);
     if (!p) continue;
@@ -342,20 +344,45 @@ function trail() {
     octx.fillStyle = '#fff'; octx.beginPath(); octx.arc(head[0], head[1], 4, 0, 7); octx.fill();
   }
 }
-/* The caption of a tour, at the top left, so the lower edge stays free for subtitles. */
-function caption() {
-  const c = M.caption, room = W - 44;
-  // A line that is too wide gets smaller type, down to 11. If it is still too wide, it loses
-  // characters, the title from its end and the smaller line from its start.
-  const fit = (text, size, bold, fromStart) => {
-    const small = Math.max(11, Math.min(size, size * room / width(text, size, bold))), wide = t => width(t, size, bold) * small / size;
-    if (wide(text) <= room) return [text, small];
-    let keep = text.length;
-    while (keep > 4 && wide(fromStart ? '… ' + text.slice(-keep) : text.slice(0, keep) + ' …') > room) keep--;
-    return [fromStart ? '… ' + text.slice(-keep).trimStart() : text.slice(0, keep).trimEnd() + ' …', small];
-  };
-  if (c.title) { const [text, size] = fit(c.title, 22, true, false); write(text, 22, 30, size, true, 'left', '#fff'); }
-  if (c.text) { const [text, size] = fit(c.text, 14, false, true); write(text, 22, c.title ? 58 : 30, size, false, 'left', '#dfe5f0'); }
+/* The caption of a tour, at the top left, so the lower edge stays free for subtitles. A caption
+   has a title, a smaller line `text`, a wrapped paragraph `body`, and a statement split into
+   `given` and `claim`, each part under its own label. Every field is optional. */
+// A line that is too wide gets smaller type, down to 11. If it is still too wide, it loses
+// characters, the title from its end and the smaller line from its start.
+function fit(text, size, bold, fromStart, room) {
+  const small = Math.max(11, Math.min(size, size * room / width(text, size, bold))), wide = t => width(t, size, bold) * small / size;
+  if (wide(text) <= room) return [text, small];
+  let keep = text.length;
+  while (keep > 4 && wide(fromStart ? '… ' + text.slice(-keep) : text.slice(0, keep) + ' …') > room) keep--;
+  return [fromStart ? '… ' + text.slice(-keep).trimStart() : text.slice(0, keep).trimEnd() + ' …', small];
+}
+// A paragraph broken into lines that fit the room, at most `max` of them. A longer paragraph
+// ends its last line with an ellipsis.
+function wrap(text, size, room, max) {
+  const out = []; let line = '';
+  for (const word of String(text).split(/\s+/).filter(Boolean)) {
+    const next = line ? line + ' ' + word : word;
+    if (!line || width(next, size, false) <= room) line = next; else { out.push(line); line = word; }
+  }
+  if (line) out.push(line);
+  if (out.length <= max) return out.map(l => fit(l, size, false, false, room)[0]);
+  let last = out.slice(max - 1).join(' ');
+  while (last.includes(' ') && width(last + ' …', size, false) > room) last = last.slice(0, last.lastIndexOf(' '));
+  return out.slice(0, max - 1).concat([fit(last + ' …', size, false, false, room)[0]]);
+}
+function captionLayout() {
+  const c = M.caption, room = W - 44, lines = [];
+  let y = 30;
+  if (c.title) { const [text, size] = fit(c.title, 22, true, false, room); lines.push([text, y, size, true, '#fff']); y += 28; }
+  if (c.text) { const [text, size] = fit(c.text, 14, false, true, room); lines.push([text, y, size, false, '#dfe5f0']); y += 26; }
+  if (c.body) { for (const l of wrap(c.body, 15, room, 3)) { lines.push([l, y, 15, false, '#dfe5f0']); y += 21; } y += 5; }
+  for (const [label, part] of [['GIVEN', c.given], ['CLAIM', c.claim]]) {
+    if (!part) continue;
+    lines.push([label, y, 11, true, '#9fb6d8']); y += 18;
+    for (const l of wrap(part, 15, room, 3)) { lines.push([l, y, 15, false, '#fff']); y += 21; }
+    y += 5;
+  }
+  return { lines, bottom: lines.length ? lines[lines.length - 1][1] + 10 : 0 };
 }
 
 /* Picking */

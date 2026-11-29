@@ -45,6 +45,23 @@ commentary explains every other word and letter of a row in the section that the
 | 1.2 | Of the five theorems two are about the zeta function and three are about Dirichlet L-functions. The four after the first follow from the first. | `Claim.zeta`, `Claim.strip` | the calls in `Main.lean` read, the two named theorems unread | As stated. |
 | 1.3 | The first theorem follows from `ZeroFreeAll`, which says for every primitive Dirichlet character that its L-function has no zero with real part above 1/2. The theorem `imprimitive` carries that to every Dirichlet character through the Euler factors, with the trivial character at s = 1 set aside. | `ZeroFreeAll`, `imprimitive` | definitions, `imprimitive` in full | As stated. |
 | 1.4 | `ZeroFreeAll` is proved from three premises, which the code calls `Green`, `VWin` and the existence of a record `HypsAlt`. | `zero_free_all_of_green_v_win` | in full | Simplified to one route and three supply branches. The branches belong to deepening parts. |
+| 1.5 | The proof of `zero_free_all_of_green_v_win` is one call of `zeroFreeAll_of_topG`. That theorem joins the step `formB` of 2.2 with the main inequality `level_gm_le_on_family_scales` of 2.3, and it takes two supplies. `shape_closed_link_n_of_green` supplies, from the record of 1.4 and `Green`, a family that satisfies the condition `ChainTied` for every small ε. `supplyChi` supplies, from `VWin`, the hosts on which the families live. `ChainTied` says that a record of real numbers with the eleven conditions of 5.1 and further conditions exists and is tied to the data of the family. | `zero_free_all_of_green_v_win`, `zeroFreeAll_of_topG`, `formB`, `level_gm_le_on_family_scales`, `shape_closed_link_n_of_green`, `supplyChi`, `ChainTied` | in full, without the theorems they call | As four parts. Two form a chain of two implications, from the conditions on a family to the upper bound and from the upper bound to zero-freeness, and two supply what the chain asks for. |
+
+Added by the readings:
+
+- By the counts of the exact graph `formB` rests on 110 declarations, the main inequality on
+  1,608, the supply of families on 53,837 and the supply of hosts on 3,490. The theorem that joins
+  them rests on 56,936, and the statement behind the five theorems on 800,331. These are the
+  counts of 25 November 2026. On 24 November the exact graph began to follow a structure or an
+  inductive type to its constructors, and before that the six counts were 108, 546, 51,775,
+  3,488, 54,874 and 800,327.
+- The exact graph places the theorems of the later steps in these four parts. The main
+  inequality reaches `core_gm`, `ch_core`, `ch_top`, `ch_balance`, `each_unit_bound_statement`
+  and `proposition_size_bound`, the theorems of steps 4, 5 and 9. The supply of hosts reaches
+  `pair_share` and `supplyOfAdmOf` of step 3. The supply of families reaches `stepE_num` and
+  `young_diagram_hook` of step 7 and `joint_a_ramified_holds` of step 8. None of the four
+  reaches `rowsU_of_colPins_alt` of 6.4, which lies in the branch that builds the record of
+  1.4.
 
 ## Step 2, from a bound on intervals to zero-freeness
 
@@ -271,8 +288,9 @@ models wrote both from the same code.
 
 ## Checked by a model of another maker
 
-Gemini, a model of another maker, compared the 44 rows of this list and four parts of the
-commentary with the Lean text on 24 November 2026, in a conversation of the Antigravity editor.
+Gemini, a model of another maker, compared the 44 rows that this list had on that day and four
+parts of the commentary with the Lean text on 24 November 2026, in a conversation of the
+Antigravity editor. Row 1.5 was added after that check, from the commentary and the exact graph.
 [`gemini.md`](../review/strategy-route-check/gemini.md) holds its report, with the Lean lines
 that each verdict quotes. The brief is
 [`route-check.txt`](briefs/route-check.txt).
@@ -309,6 +327,12 @@ and more than the commentary says. The Lean text is the reference for both docum
 A script states a fact about the proof only when a row of this list carries it, and it marks a
 sentence that comes from a list under a table as the reading's own. When a comparison with the
 Lean text changes the commentary, the row changes here first and the script after it.
+
+[`route.json`](route.json) of this folder holds the same route as data, for a route view of the proof
+explorer. It lists the six stations of the first explainer, the nine steps, the four parts of
+row 1.5, the three premises, 43 terms in plain words with their formulas and Lean names, and 33
+ties between terms. Each entry names the rows that carry it, and an entry from a list under a
+table is marked as a reading.
 
 `check.py` of this folder looks up the names of this file among the compiled constants and tests
 its links.

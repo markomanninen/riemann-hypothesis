@@ -22,6 +22,7 @@ const lift = (h, zs) => h * Math.max(zs, 0.002) / M.meta.top;
 
 function chainIds(spec) {
   if (spec === 'longest') return M.meta.chain;
+  if (spec === 'route') return look.routeModules();
   if (Array.isArray(spec)) return spec.map(v => typeof v === 'number' ? v : look.module(v));
   const a = look.module(spec.from), b = look.module(spec.to), ids = M.path(a, b);
   if (!ids) throw new Error(spec.from + ' does not rest on ' + spec.to);
@@ -90,12 +91,18 @@ T.load = function (tour, lookup) {
   tour.steps.forEach((step, index) => {
     try {
       const move = step.move === undefined ? 2 : step.move, hold = step.hold || 0, cam = step.camera || {};
-      const cap = typeof step.caption === 'string' ? (step.caption === 'module' ? 'module' : { title: step.caption }) : step.caption || null;
+      // The captions module, station and term are filled in from what the step lights or names.
+      const named = ['module', 'station', 'term'].includes(step.caption);
+      let cap = named ? step.caption : typeof step.caption === 'string' ? { title: step.caption } : step.caption || null;
       const dim = step.dim === undefined ? 0.8 : step.dim, dot = step.maxDot || (step.ride ? 24 : 256);
       if (step.select === false) { lit = { kind: 'none' }; litAt = 0; }
+      if (cap === 'term' && !step.term) throw new Error('the caption term needs a term step');
+      if (cap === 'station' && !step.station && !step.term && step.chain !== 'route') throw new Error('the caption station needs a station step, a term step or the chain route');
       if (step.chain) {
         const all = chainIds(step.chain), first = step.from || 0, last = step.to === undefined ? all.length - 1 : step.to;
         const run = chainRun(all.slice(first, last + 1), step, { ...pose, ...cam });
+        // On the chain of the route the caption station names the station where the head is.
+        run.stations = step.chain === 'route' ? look.route.stations.slice(first, last + 1).map(s => s.id) : null;
         lit = { kind: 'chain', run };
         if (move) push({ kind: 'move', time: move, a: pose, b: shortWay(pose, run.pose(0)), lit, at: 0, cap, dim, dot });
         push({ kind: 'chain', time: run.time, run, lit, cap, dim, dot });
@@ -112,7 +119,13 @@ T.load = function (tour, lookup) {
       let to = { ...pose }, h;
       if (step.view) to = M.home(step.view);
       else if (step.pose) to = { ...pose, ...step.pose };
-      else if (step.module) {
+      else if (step.station || step.term) {
+        // A station or a term of the route lights the module of its station, as a module step does.
+        const place = step.station ? look.station(step.station) : look.term(step.term), p = M.at(place.id);
+        to.tx = p[0]; to.ty = p[1]; h = p[2]; to.d = Math.min(pose.d, 0.45);
+        if (step.select !== false) { lit = { kind: 'module', id: place.id }; litAt = 0; }
+        if (cap === 'station' || cap === 'term') cap = place.captions[cap];
+      } else if (step.module) {
         const i = look.module(step.module), p = M.at(i);
         to.tx = p[0]; to.ty = p[1]; h = p[2]; to.d = Math.min(pose.d, 0.45);
         if (step.select !== false) { lit = { kind: 'module', id: i }; litAt = 0; }
@@ -169,7 +182,10 @@ T.seek = function (t) {
   M.dimming = s.dim; M.maxDot = s.dot;
   M.caption = null;
   if (s.cap && T.tour.captions !== false) {
-    if (s.cap !== 'module') M.caption = s.cap;
+    if (s.cap === 'station') {
+      const st = s.lit.run.stations, k = Math.max(0, Math.min(st.length - 1, Math.floor(at + 0.5)));
+      M.caption = look.station(st[k]).captions.station;
+    } else if (s.cap !== 'module') M.caption = s.cap;
     else if (s.lit.kind === 'chain') { const ids = s.lit.run.ids, k = Math.max(0, Math.min(ids.length - 1, Math.floor(at + 0.5))); M.caption = look.caption(ids[k], k + 1, ids.length); }
     else if (s.lit.kind === 'module') M.caption = look.caption(s.lit.id);
   }

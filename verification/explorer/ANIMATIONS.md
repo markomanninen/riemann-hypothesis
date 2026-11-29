@@ -16,6 +16,9 @@ so a run can be watched and adjusted before it is rendered.
 | rests on | Module A rests on module B when a chain of imports leads from A to B. |
 | height | The height of a module is the number of modules in the longest chain of imports below it. One level is one step of height. |
 | summit | The module at the top of the landscape, Main Conclusion, at height 198. |
+| route | The route of the proof that the strategy commentary describes, in six stations. The Route tab of the page shows it. |
+| station | One of the six points of the route, with one module of the proof. |
+| term | A notion of the route in plain words, such as the bridge number. Each term belongs to one station. |
 | the page | The explorer page `index.html`. |
 | the recorder | The script `record_tour.py`. |
 
@@ -45,20 +48,21 @@ Build the data as the [README](README.md) describes. Then serve the folder
 cd verification/explorer && python3 -I -m http.server 8811 --bind 127.0.0.1
 ```
 
-The server keeps running in that terminal. The page has three ways to show a tour:
+The server keeps running in that terminal. The page has four ways to show a tour:
 
 - `http://127.0.0.1:8811/index.html` with the Follow chain button plays `tours/longest-chain.json`.
 - `http://127.0.0.1:8811/index.html?tour=tours/ride-first-modules.json` makes the same button
   play the named tour.
+- The button Play the route on the Route tab plays `tours/route.json` in the landscape.
 - `http://127.0.0.1:8811/index.html?stage=1920x1080&tour=tours/longest-chain.json` shows the
   picture alone, in the proportions of a video frame of 1920 by 1080 pixels, and plays the tour
   once without a button press. This is the picture that the recorder renders.
 
-In the first two ways, a bar under the buttons pauses the run, ends it and moves to any moment of
+In the first three ways, a bar under the buttons pauses the run, ends it and moves to any moment of
 it, and shows the length of the tour. The path after `tour=` starts from the served folder.
 Reload the page after editing a tour file.
 
-In the first two ways the camera also moves by hand. A drag turns the mountain, a drag with
+In the first three ways the camera also moves by hand. A drag turns the mountain, a drag with
 Shift held moves it sideways, and the scroll wheel zooms. The Mountain and Map buttons switch
 between the raised mountain and the flat map, on which a drag moves the map.
 
@@ -138,8 +142,8 @@ This is `tours/longest-chain.json` with shorter captions.
 
 ### Kinds of steps
 
-A step carries one of the keys `view`, `pose`, `module`, `area`, `orbit` or `chain`, and that key
-gives its kind. A step with none of them is a hold step.
+A step carries one of the keys `view`, `pose`, `module`, `area`, `station`, `term`, `orbit` or
+`chain`, and that key gives its kind. A step with none of them is a hold step.
 
 | Step | The camera | What lights up |
 |---|---|---|
@@ -148,6 +152,8 @@ gives its kind. A step with none of them is a hold step.
 | `{"pose": {…}}` | Goes to a position given as camera numbers, which the section The camera numbers lists. | nothing new |
 | `{"module": "Name"}` | Flies to the module and stops at a distance of 0.45 from it, or keeps its distance when it is already nearer. | The module in white, every module it rests on in orange and every module that rests on it in green. |
 | `{"area": "Folder.Name"}` | Flies to the folder so that its ring fills the frame. | The folder's modules alone. |
+| `{"station": "4"}` | Flies to the module of station 4 of the route, as a module step does. | That module, as a module step lights it. |
+| `{"term": "bridge-number"}` | Flies to the module of the station that the term belongs to. | That module, as a module step lights it. |
 | `{"orbit": 40}` | Turns 40 degrees around the point it looks at, at an even speed. Seen from above, the camera moves anticlockwise. A negative number moves it clockwise. | nothing new |
 | `{"chain": …}` | Follows a chain of imports, as the section Chains describes. | The chain. |
 | `{"hold": 2}` | Stays where it is for 2 seconds. | nothing new |
@@ -157,6 +163,12 @@ A module step names its module by the full Lean name, such as
 when only one module ends with it. An area step names its folder the same way, such as
 `Development.AbelianVarietyTheory`. The tour fails with a message when a name fits no module or
 folder, or more than one.
+
+A station step names a station of the route by its number, 1 to 6, and a term step names a term
+by its `id` in `verification/strategy/route.json`, such as `bridge-number`. The page reads the
+route from `data/route.json`, which `build_route.py` writes, before a tour that has such a step
+starts. The station's module comes from the route, so a tour of the route follows the route
+when its modules change.
 
 What a step lights stays lit through the following steps, until another step lights something
 else or a step carries `"select": false`. Such a step lights nothing itself and turns the earlier
@@ -191,7 +203,7 @@ clip would differ from the run in the page.
 |---|---|---|
 | `move` | Seconds of travel to the step's place. | `2` |
 | `hold` | Seconds to stay there. | `0` |
-| `caption` | The text at the top left. A string gives one line. `{"title": "…", "text": "…"}` gives a title and a smaller line under it. `"module"` gives the name of the module that is lit, with its folder path. On a chain it names the module where the head is and adds that module's place in the chain. | no caption |
+| `caption` | The text at the top left, as the section Captions describes. | no caption |
 | `dim` | How far the unlit modules fade into the background while something is lit, from 0 for full colour to 1 for invisible. | `0.8` |
 | `select` | `false` turns off what earlier steps lit. | keep it lit |
 | `camera` | Camera numbers that replace single numbers of the place that the step sets. `{"d": 0.2}` on a module step brings the camera to a distance of 0.2 from the module. | none |
@@ -200,6 +212,32 @@ clip would differ from the run in the page.
 `caption`, `dim`, `camera` and `maxDot` apply to their own step alone, through its move, its
 chain run and its hold. A ride is a chain step with the field `ride`, which the section Chains
 describes.
+
+### Captions
+
+A caption stands at the top left of the frame, so the lower edge stays free for subtitles. A
+string gives one line as a title. An object gives any of these fields, drawn in this order.
+
+| Field | Drawn as |
+|---|---|
+| `title` | One line in large type. |
+| `text` | One smaller line under the title. A line that is too long loses characters from its start, which suits a folder path. |
+| `body` | A paragraph of up to three lines. |
+| `given` | A paragraph of up to three lines under the label GIVEN, for what a statement takes as given. |
+| `claim` | A paragraph of up to three lines under the label CLAIM, for what the statement claims. |
+
+`{"title": "The step from the ceiling to the zeros", "given": "The ceiling holds on windows.",
+"claim": "No zero lies to the right of the line."}` shows a statement split into what is given and
+what is claimed. A paragraph that needs more than three lines ends with an ellipsis, and a title
+or a smaller line that is too wide gets smaller type and then loses characters.
+
+Three words in place of an object fill the caption from what the step lights or names.
+
+| Word | Caption |
+|---|---|
+| `"module"` | The name of the module that is lit, with its folder path. On a chain it names the module where the head is and adds that module's place in the chain. |
+| `"station"` | On a station step, the number and name of the station with what it hands on. On a term step, the same for the station of the term. On the chain `"route"` it names the station where the head is. |
+| `"term"` | On a term step, the plain name of the term with its formula, or with its sentence when the route gives no formula. |
 
 ### The camera numbers
 
@@ -231,6 +269,7 @@ A chain step moves a marker, called the head, along a chain of imports, from mod
 | `"longest"` | One longest chain in the proof, 197 modules from the summit down to a module that imports only Mathlib. |
 | `{"from": "A", "to": "B"}` | The shortest chain of imports from module A down to module B. The tour fails with a message when A does not rest on B. |
 | `["A", "B", "C"]` | The listed modules, in this order. The tour draws the list as given and leaves the imports unchecked. |
+| `"route"` | The modules of the six stations of the route, from station 1 to station 6. Like a list, it leaves the imports unchecked, so its line joins the stations in order and not by imports. |
 
 | Field of a chain step | Meaning | Default |
 |---|---|---|
@@ -309,10 +348,10 @@ The captions of a chain show a module's place in the chain and leave the height 
 
 - A folder name appears or disappears abruptly, without a fade, when its ring grows or shrinks
   past a fixed size on the screen. Set `"labels": false` when that disturbs a shot.
-- A caption has one line, or one line each for its title and its text. A line that is too wide
-  for the frame gets smaller type and then loses characters, so keep captions short.
-- A caption shows names and places. The statements of a module are not available to captions
-  yet.
+- A caption holds a title and a smaller line of one line each, and a paragraph, a given part and
+  a claimed part of up to three lines each. Text beyond that is cut, so keep captions short.
+- A caption shows the Lean statements of a module only as text that the tour file writes out.
+  The statements that the page lists under a module are not available to captions yet.
 - A ride exists for chains only.
 
 ## Adding a kind of step

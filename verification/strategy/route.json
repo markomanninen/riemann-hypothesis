@@ -1,0 +1,1197 @@
+{
+ "about": "The route of the proof as data for a route view of the proof explorer. Every entry comes from a row of CLAIMS.md of this folder, or from a list under one of its tables, in which case the entry carries reading true and is an explanation or an interpretation. The plain names are those of the Part 3 video of the series Predicting Primes.",
+ "written": "2026-11-25",
+ "claims": "verification/strategy/CLAIMS.md",
+ "commentary": "verification/strategy/README.md",
+ "parts": [
+  {
+   "id": "window-step",
+   "name": "the step from the ceiling to the zeros",
+   "says": "If the ceiling holds on windows, no zero lies to the right of the line.",
+   "lean": [
+    "formB"
+   ],
+   "module": "Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.ZeroFreeOfRpowWindow",
+   "rests_on": 110,
+   "stations": [
+    "1"
+   ],
+   "claims": [
+    "1.5",
+    "2.2"
+   ],
+   "kind": "chain"
+  },
+  {
+   "id": "main-inequality",
+   "name": "the main inequality",
+   "says": "If the lattices of the route and the auxiliary field meet two requirements, the ceiling holds.",
+   "lean": [
+    "level_gm_le_on_family_scales",
+    "core_gm",
+    "ch_core",
+    "ch_top"
+   ],
+   "module": "Development.AutomorphicArithmetic.PrimitiveCosets.LevelGmLeOnFamilyScales",
+   "rests_on": 1608,
+   "stations": [
+    "3",
+    "4",
+    "6"
+   ],
+   "claims": [
+    "1.5",
+    "2.3",
+    "4.4",
+    "5.1",
+    "9.3",
+    "9.4"
+   ],
+   "kind": "chain"
+  },
+  {
+   "id": "supply-of-fields",
+   "name": "the part that supplies the auxiliary field",
+   "says": "The auxiliary field exists, with its two primes and with the square-root size of the unwanted characters.",
+   "lean": [
+    "supplyChi",
+    "supplyOfAdmOf",
+    "pair_share"
+   ],
+   "module": "Development.AutomorphicArithmetic.CharacterBoxes.SupplyChi",
+   "rests_on": 3490,
+   "stations": [
+    "2"
+   ],
+   "claims": [
+    "1.5",
+    "3.3",
+    "3.4",
+    "10.1"
+   ],
+   "kind": "supply",
+   "premises": [
+    "VWin"
+   ]
+  },
+  {
+   "id": "supply-of-lattices",
+   "name": "the part that supplies the lattices with their conditions",
+   "says": "The lattices of the route exist and satisfy their conditions.",
+   "lean": [
+    "shape_closed_link_n_of_green",
+    "goal_of_shape_of_hyps",
+    "ChainTied"
+   ],
+   "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopShape",
+   "rests_on": 53837,
+   "stations": [
+    "5",
+    "4"
+   ],
+   "claims": [
+    "1.5",
+    "7.1",
+    "8.1",
+    "10.1"
+   ],
+   "kind": "supply",
+   "premises": [
+    "Green",
+    "HypsAlt"
+   ]
+  }
+ ],
+ "top": {
+  "says": "One line joins the four parts.",
+  "lean": [
+   "zero_free_all_of_green_v_win",
+   "zeroFreeAll_of_topG"
+  ],
+  "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.TopPlug",
+  "rests_on": 56936,
+  "claims": [
+   "1.4",
+   "1.5"
+  ],
+  "used_by_the_five_theorems": 800344,
+  "declarations_in_the_project": 836456
+ },
+ "premises": [
+  {
+   "id": "Green",
+   "name": "a parametrisation of the cuspidal characters of general linear groups over prime fields",
+   "lean": [
+    "Green"
+   ],
+   "feeds": "supply-of-lattices",
+   "claims": [
+    "1.4",
+    "10.2"
+   ]
+  },
+  {
+   "id": "VWin",
+   "name": "a bound on lengths of Galois cohomology groups that comes from Galois representations",
+   "lean": [
+    "VWin",
+    "Row",
+    "vwin_of_row"
+   ],
+   "feeds": "supply-of-fields",
+   "claims": [
+    "1.4",
+    "10.2"
+   ]
+  },
+  {
+   "id": "HypsAlt",
+   "name": "a long list of statements about the objects of the route, one of which says that the chains of lifts exist",
+   "lean": [
+    "HypsAlt",
+    "DefiniteSideCondition"
+   ],
+   "feeds": "supply-of-lattices",
+   "claims": [
+    "1.4",
+    "10.2"
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "1",
+   "name": "a statement about zeros with a window for the ceiling",
+   "steps": [
+    1,
+    2
+   ],
+   "part": "window-step",
+   "module": "Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.ZeroFreeOfRpowWindow",
+   "hands_on": "The question about zeros becomes the question whether the ceiling holds on windows."
+  },
+  {
+   "id": "2",
+   "name": "an auxiliary field",
+   "steps": [
+    3
+   ],
+   "part": "supply-of-fields",
+   "module": "Development.AutomorphicArithmetic.MeanSquareBounds.PairShare",
+   "hands_on": "The wanted characters sit among the characters of the auxiliary field, and the unwanted characters of a certain set have prime sums of square-root size."
+  },
+  {
+   "id": "3",
+   "name": "a sum over primes in classes",
+   "steps": [
+    4
+   ],
+   "part": "main-inequality",
+   "module": "Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.ChBalance",
+   "hands_on": "The question becomes how far the m weighted sums over primes can exceed their main terms."
+  },
+  {
+   "id": "4",
+   "name": "one slope between two bounds",
+   "steps": [
+    5,
+    8
+   ],
+   "part": "main-inequality",
+   "module": "Development.AutomorphicArithmetic.DedekindLFunctions.LandauTheorems.ChTop",
+   "hands_on": "The m weighted sums over primes exceed their main terms by at most a total error, once the conditions hold."
+  },
+  {
+   "id": "5",
+   "name": "a chain of lifts",
+   "steps": [
+    6,
+    7
+   ],
+   "part": "supply-of-lattices",
+   "module": "Formalism.LocalToGlobal.Divisibility.NumbersLink",
+   "hands_on": "The right side of the first condition, the main term m times and an error term for each lift."
+  },
+  {
+   "id": "6",
+   "name": "the exponent one half",
+   "steps": [
+    9
+   ],
+   "part": "main-inequality",
+   "module": "Formalism.SizeWindowBrackets.ChainSlopeWindows.LipschitzWeightAndMinimum",
+   "hands_on": "The ceiling that the first station asked for."
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "Zero-free half-plane",
+   "station": "1"
+  },
+  {
+   "n": 2,
+   "name": "Landau argument",
+   "station": "1"
+  },
+  {
+   "n": 3,
+   "name": "Host field and kept characters",
+   "station": "2"
+  },
+  {
+   "n": 4,
+   "name": "Fourier inversion to ASK",
+   "station": "3"
+  },
+  {
+   "n": 5,
+   "name": "Two bounds on one slope",
+   "station": "4"
+  },
+  {
+   "n": 6,
+   "name": "Chain of kernels",
+   "station": "5"
+  },
+  {
+   "n": 7,
+   "name": "Upper bound for one lift",
+   "station": "5"
+  },
+  {
+   "n": 8,
+   "name": "Lower bound for the maps",
+   "station": "4"
+  },
+  {
+   "n": 9,
+   "name": "Window for m",
+   "station": "6"
+  }
+ ],
+ "terms": [
+  {
+   "id": "zero-free",
+   "station": "1",
+   "name": "the statement about zeros",
+   "sentence": "No Dirichlet L-function has a zero with real part above one half.",
+   "formula": "L(s, χ) ≠ 0 for Re s > 1/2",
+   "lean": [
+    "LFunction_ne_zero_of_half_lt_re",
+    "ZeroFreeAll",
+    "imprimitive"
+   ],
+   "claims": [
+    "1.1",
+    "1.3"
+   ]
+  },
+  {
+   "id": "difference",
+   "station": "1",
+   "name": "the difference",
+   "sentence": "A weighted sum over the primes up to a number x, minus its main term.",
+   "formula": "G(x) = Σ Λ(n)·(x/n − 1) over n ≤ x, minus x·log x, plus (1 + γ)·x",
+   "lean": [
+    "Gz",
+    "gChi",
+    "Gm"
+   ],
+   "claims": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "ceiling",
+   "station": "1",
+   "name": "the ceiling",
+   "sentence": "A bound from above on the difference, x to the power one half plus a constant times a small positive number ε.",
+   "formula": "G(x) ≤ x^(1/2 + c·ε)",
+   "lean": [
+    "core_gm",
+    "level_gm_le_on_family_scales",
+    "ChebyshevInequalityAtWindowScale"
+   ],
+   "claims": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "window",
+   "station": "1",
+   "name": "a window",
+   "sentence": "A stretch of x that starts at a number Y and ends at Y to the power three halves.",
+   "formula": "Y ≤ x ≤ Y^(3/2)",
+   "lean": [
+    "formB",
+    "zeroFree_of_rpow_window",
+    "zeroFreeAll_of_topG"
+   ],
+   "claims": [
+    "2.2",
+    "2.3"
+   ]
+  },
+  {
+   "id": "landau",
+   "station": "1",
+   "name": "the argument of Landau's kind",
+   "sentence": "A zero to the right of the line would leave a wave that outgrows the ceiling inside a window.",
+   "lean": [
+    "formB"
+   ],
+   "claims": [
+    "list under step 2"
+   ],
+   "reading": true
+  },
+  {
+   "id": "character",
+   "station": "2",
+   "name": "a character",
+   "sentence": "A rule that gives every whole number a value according to its class.",
+   "lean": [],
+   "claims": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "auxiliary-field",
+   "station": "2",
+   "name": "the auxiliary field",
+   "sentence": "An auxiliary abelian number field among whose characters the proof places the characters it wants.",
+   "lean": [
+    "EAtH",
+    "HostRaw"
+   ],
+   "claims": [
+    "3.1",
+    "3.2"
+   ]
+  },
+  {
+   "id": "q-and-d",
+   "station": "2",
+   "name": "the primes q and d",
+   "sentence": "Two very large primes that come with the auxiliary field, with d plus one divisible by q.",
+   "formula": "q ≡ 3 (mod 8), d ≡ 7 (mod 16), q divides d + 1",
+   "lean": [
+    "WinPair",
+    "HostRaw"
+   ],
+   "claims": [
+    "3.2"
+   ]
+  },
+  {
+   "id": "wanted",
+   "station": "2",
+   "name": "the wanted characters",
+   "sentence": "The characters whose L-functions the statement about zeros concerns, placed among the characters of the auxiliary field.",
+   "lean": [
+    "EAtH",
+    "kept",
+    "Kept",
+    "Xp"
+   ],
+   "claims": [
+    "3.1"
+   ]
+  },
+  {
+   "id": "unwanted",
+   "station": "2",
+   "name": "the unwanted characters",
+   "sentence": "The characters of the auxiliary field that the proof does not want, of which a certain set gets a bound.",
+   "lean": [
+    "Bounded",
+    "Xp",
+    "Xm"
+   ],
+   "claims": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "prime-sum",
+   "station": "2",
+   "name": "the prime sum of a character",
+   "sentence": "The weighted sum over primes that belongs to one character.",
+   "formula": "G_χ(x) = Σ Λ(n)·χ(n)·(x/n − 1) over n ≤ x, plus x·L′(1, χ)/L(1, χ)",
+   "lean": [
+    "gChi"
+   ],
+   "claims": [
+    "2.1"
+   ]
+  },
+  {
+   "id": "square-root-size",
+   "station": "2",
+   "name": "square-root size",
+   "sentence": "A prime sum of at most x to the power one half plus ε.",
+   "formula": "|G_χ(x)| ≤ x^(1/2 + ε)",
+   "lean": [
+    "bdG",
+    "supplyOfAdmOf",
+    "sigA_le"
+   ],
+   "claims": [
+    "3.3"
+   ]
+  },
+  {
+   "id": "candidate",
+   "station": "2",
+   "name": "a candidate",
+   "sentence": "A prime of the range from which q or d is taken.",
+   "lean": [
+    "stage",
+    "admitted",
+    "count_a"
+   ],
+   "claims": [
+    "3.5",
+    "3.6"
+   ]
+  },
+  {
+   "id": "two-failures",
+   "station": "2",
+   "name": "the two failures",
+   "sentence": "A candidate fails when an L-function that belongs to it has a zero close to the line at one, or when a truncated prime sum is too large.",
+   "lean": [
+    "stage",
+    "Box",
+    "box_of_S",
+    "count_bad",
+    "zero_density_box",
+    "meanSqK",
+    "meanSq_abs",
+    "bad_share"
+   ],
+   "claims": [
+    "3.5",
+    "3.6",
+    "3.7"
+   ]
+  },
+  {
+   "id": "pair",
+   "station": "2",
+   "name": "the pair of primes",
+   "sentence": "At least half of the candidates for q, and for each of them at least half of the candidates for d, give prime sums of square-root size.",
+   "lean": [
+    "pair_share",
+    "pair_exists",
+    "pairEx",
+    "PairGood",
+    "boundedTw",
+    "TwistForm"
+   ],
+   "claims": [
+    "3.4"
+   ]
+  },
+  {
+   "id": "coin",
+   "station": "2",
+   "name": "the coin",
+   "sentence": "Values of characters at a prime drawn from a large set act like independent signs.",
+   "lean": [
+    "abs_pair_sum_eq",
+    "twistK"
+   ],
+   "claims": [
+    "3.8",
+    "list under step 3"
+   ],
+   "reading": true
+  },
+  {
+   "id": "sum-in-classes",
+   "station": "3",
+   "name": "the weighted sum over primes",
+   "sentence": "A sum over the primes of certain classes in which each prime power adds a weight that never falls below zero.",
+   "formula": "A = Σ 2·log p · Σ max(a/p^i − w, 0)",
+   "lean": [
+    "ASK",
+    "askP",
+    "PhiSet"
+   ],
+   "claims": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "main-term",
+   "station": "3",
+   "name": "its main term",
+   "sentence": "The expression that the weighted sum over primes is compared with.",
+   "formula": "M = a·(log a − 1 − γ + R − W)",
+   "lean": [
+    "MAIN"
+   ],
+   "claims": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "identity",
+   "station": "3",
+   "name": "the identity between classes and characters",
+   "sentence": "The weighted sum over primes minus its main term equals a finite combination of prime sums of characters.",
+   "lean": [
+    "ch_balance",
+    "De",
+    "GPsi"
+   ],
+   "claims": [
+    "4.2"
+   ]
+  },
+  {
+   "id": "subgroup",
+   "station": "3",
+   "name": "the sum over a subgroup",
+   "sentence": "Adding up over a subgroup cancels every character that takes more than one value on it.",
+   "lean": [
+    "core",
+    "gapA"
+   ],
+   "claims": [
+    "4.3"
+   ]
+  },
+  {
+   "id": "side-of-characters",
+   "station": "3",
+   "name": "the side of the characters",
+   "sentence": "The combination of prime sums that is left after the sum over the subgroup, the same for every lift.",
+   "lean": [
+    "core",
+    "GmA",
+    "SigA"
+   ],
+   "claims": [
+    "4.3",
+    "4.4"
+   ]
+  },
+  {
+   "id": "m",
+   "station": "3",
+   "name": "the number m",
+   "sentence": "The number of lifts in a chain. There is one weighted sum over primes for each lift.",
+   "formula": "m·K ≤ (A_1 − M_1) + … + (A_m − M_m) + 2·m·b/x",
+   "lean": [
+    "core",
+    "delta2"
+   ],
+   "claims": [
+    "4.3"
+   ]
+  },
+  {
+   "id": "list-of-numbers",
+   "station": "4",
+   "name": "the list of real numbers",
+   "sentence": "A list of real numbers on which eleven conditions are set, with four further statements that the step takes as given.",
+   "lean": [
+    "ch_top",
+    "SizeData₂",
+    "IdentU",
+    "ErrWindows",
+    "BNBoundsU",
+    "LargeX"
+   ],
+   "claims": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "slope",
+   "station": "4",
+   "name": "the slope of a lattice",
+   "sentence": "Minus the logarithm of the volume of one cell of the lattice, divided by the dimension.",
+   "formula": "slope = −log(volume of one cell) / dimension",
+   "lean": [
+    "covol",
+    "muDef"
+   ],
+   "claims": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "first-lattice",
+   "station": "4",
+   "name": "the first lattice",
+   "sentence": "The lattice whose slope two conditions bound from above and from below.",
+   "lean": [
+    "TieLocal"
+   ],
+   "claims": [
+    "6.1"
+   ]
+  },
+  {
+   "id": "further-lattices",
+   "station": "4",
+   "name": "the further lattices",
+   "sentence": "Lattices, one for each member of a finite set, each with a slope and a map into the first lattice.",
+   "lean": [
+    "TieLocal",
+    "WordFacts"
+   ],
+   "claims": [
+    "6.1",
+    "6.3"
+   ]
+  },
+  {
+   "id": "height-bound",
+   "station": "4",
+   "name": "the height bound",
+   "sentence": "A bound for the height of the map of a further lattice, where the height measures on a logarithmic scale how much the map can stretch a length.",
+   "lean": [
+    "WordFacts",
+    "htMap"
+   ],
+   "claims": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "first-condition",
+   "station": "4",
+   "name": "the first condition",
+   "sentence": "The slope of the first lattice plus a height bound is at most m times a main term plus errors.",
+   "formula": "μ₀ + h_u ≤ m·(main term) + errors",
+   "lean": [
+    "DIV"
+   ],
+   "claims": [
+    "5.2"
+   ]
+  },
+  {
+   "id": "second-condition",
+   "station": "4",
+   "name": "the second condition",
+   "sentence": "The average of slope minus height bound over the further lattices, minus the logarithm of their number and corrections, is at most the slope of the first lattice.",
+   "formula": "mean of (μ_u − h_u) − log J − corrections ≤ μ₀",
+   "lean": [
+    "SlopeIneq",
+    "HHBound"
+   ],
+   "claims": [
+    "5.3"
+   ]
+  },
+  {
+   "id": "bridge-number",
+   "station": "4",
+   "name": "the bridge number",
+   "sentence": "A number that lies below the slope of every further lattice, and above the m weighted sums over primes minus a loss. The name is the video's own.",
+   "formula": "β ≤ μ_u and A_1 + … + A_m ≤ β + loss",
+   "lean": [
+    "QuotientSlopeBoundsWith",
+    "LossBounds"
+   ],
+   "claims": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "chain-of-conditions",
+   "station": "4",
+   "name": "the chain of the four conditions",
+   "sentence": "The four conditions together bound the m weighted sums over primes by m times the main term plus a total error.",
+   "lean": [
+    "each_unit_bound_statement",
+    "s_lower5",
+    "Ga_bound5",
+    "key_identity5",
+    "Count5",
+    "Main"
+   ],
+   "claims": [
+    "5.4",
+    "5.5"
+   ]
+  },
+  {
+   "id": "total-error",
+   "station": "4",
+   "name": "the total error",
+   "sentence": "What the m weighted sums over primes may exceed their main terms by.",
+   "formula": "x^(C·ε)·[n_T·a_E + n_T·a_E·m²/k + m·B + m·N]",
+   "lean": [
+    "ch_top",
+    "errorBracketSizeWindows"
+   ],
+   "claims": [
+    "5.1",
+    "9.1"
+   ]
+  },
+  {
+   "id": "bounds-on-maps",
+   "station": "4",
+   "name": "the three bounds on the maps",
+   "sentence": "Three bounds on matrices of the maps, with many further lattices of small dimension, give the second condition.",
+   "lean": [
+    "Frame_at",
+    "frame_at_of",
+    "JointARam",
+    "joint_a_ramified_holds",
+    "InputSG",
+    "LatGeom",
+    "LatNum",
+    "word_count_bound_holds",
+    "LinkS"
+   ],
+   "claims": [
+    "8.1",
+    "8.2",
+    "8.4",
+    "8.5"
+   ]
+  },
+  {
+   "id": "chain-of-lifts",
+   "station": "5",
+   "name": "the chain of lifts",
+   "sentence": "Each further lattice comes with a chain of m links through a row of spaces, and the reading takes the links to be the theta lifts of the author's note.",
+   "lean": [
+    "ChainTie",
+    "KerChain",
+    "ChTh",
+    "ThDist",
+    "rowsU_of_colPins_alt"
+   ],
+   "claims": [
+    "6.4",
+    "6.5",
+    "list under step 6"
+   ]
+  },
+  {
+   "id": "rank",
+   "station": "5",
+   "name": "the rank",
+   "sentence": "Each space of the chain has a unitary group, and its rank grows by the same amount from one space to the next, except at the last space.",
+   "formula": "k, k + (t + 1), …, k + (m − 1)·(t + 1), and k + m·(t + 1) − 1 on the last space",
+   "lean": [
+    "FrmG",
+    "FormG"
+   ],
+   "claims": [
+    "6.4"
+   ]
+  },
+  {
+   "id": "top-place",
+   "station": "5",
+   "name": "a top place",
+   "sentence": "A member of a finite set that carries a number a. The main term of a lift has one piece for each top place.",
+   "formula": "a·log a − a − a·ω",
+   "lean": [
+    "DIV",
+    "logOm"
+   ],
+   "claims": [
+    "5.2",
+    "7.4"
+   ]
+  },
+  {
+   "id": "bound-for-one-lift",
+   "station": "5",
+   "name": "the bound for one lift",
+   "sentence": "The rest of what a lift adds is bounded by an error term, under size conditions.",
+   "formula": "Σ (y·log y − y) − log H ≤ a·log a − a + error",
+   "lean": [
+    "stepE_num",
+    "logHook",
+    "NumFacts"
+   ],
+   "claims": [
+    "7.1"
+   ]
+  },
+  {
+   "id": "interlacing",
+   "station": "5",
+   "name": "interlacing",
+   "sentence": "Two rows of numbers that belong to a lift alternate strictly in size.",
+   "lean": [
+    "young_diagram_step_origin",
+    "inter",
+    "uW",
+    "sigPar"
+   ],
+   "claims": [
+    "7.3"
+   ]
+  },
+  {
+   "id": "hook-product",
+   "station": "5",
+   "name": "the hook product of a Young diagram",
+   "sentence": "The product of the factorials of the row lengths of a Young diagram is at most the product of its hook lengths.",
+   "formula": "λ_1!·λ_2!·…·λ_r! ≤ product of the hook lengths",
+   "lean": [
+    "young_diagram_hook"
+   ],
+   "claims": [
+    "7.2"
+   ]
+  },
+  {
+   "id": "allowance",
+   "station": "6",
+   "name": "the allowance",
+   "sentence": "The amount of error that the proof grants one lift, itself a multiple of m.",
+   "formula": "B = 2·n·m·b·x^ε",
+   "lean": [
+    "B0",
+    "sizeBudget",
+    "BNBounds",
+    "BNBoundsU"
+   ],
+   "claims": [
+    "9.1",
+    "9.2"
+   ]
+  },
+  {
+   "id": "two-parts",
+   "station": "6",
+   "name": "the two parts of the error",
+   "sentence": "After the division by a multiple of m one part is about x divided by m and one is about m.",
+   "formula": "x/m = m exactly when m = √x",
+   "lean": [
+    "proposition_size_bound",
+    "errorBracketSizeWindows"
+   ],
+   "claims": [
+    "9.1",
+    "list under step 9"
+   ],
+   "reading": true
+  },
+  {
+   "id": "range-for-m",
+   "station": "6",
+   "name": "the range for m",
+   "sentence": "The step takes as given that m lies in a range around the square root of x.",
+   "formula": "x^(1/2 − ε) ≤ m ≤ x^(1/2 + ε/2)",
+   "lean": [
+    "GrowthSizeBound",
+    "SizeWindows",
+    "RestSize"
+   ],
+   "claims": [
+    "9.3"
+   ]
+  },
+  {
+   "id": "ceiling-for-wanted",
+   "station": "6",
+   "name": "the ceiling for the wanted characters",
+   "sentence": "The bound for one copy becomes a ceiling for the wanted characters once the prime sums of the unwanted characters that did not cancel are added.",
+   "formula": "x^(1/2 + (C + 3)·ε)",
+   "lean": [
+    "ch_core",
+    "GmA",
+    "SigA",
+    "proposition_size_bound"
+   ],
+   "claims": [
+    "4.4",
+    "9.4"
+   ]
+  }
+ ],
+ "ties": [
+  {
+   "from": "ceiling",
+   "to": "zero-free",
+   "says": "A ceiling on windows gives the statement about zeros.",
+   "claims": [
+    "2.2"
+   ]
+  },
+  {
+   "from": "ceiling",
+   "to": "difference",
+   "says": "The ceiling bounds the difference from above.",
+   "claims": [
+    "2.3"
+   ]
+  },
+  {
+   "from": "window",
+   "to": "ceiling",
+   "says": "The ceiling is asked only on windows.",
+   "claims": [
+    "2.2",
+    "2.3"
+   ]
+  },
+  {
+   "from": "landau",
+   "to": "window",
+   "says": "The argument says why windows are enough.",
+   "claims": [
+    "list under step 2"
+   ],
+   "reading": true
+  },
+  {
+   "from": "wanted",
+   "to": "auxiliary-field",
+   "says": "The wanted characters lie among the characters of the auxiliary field.",
+   "claims": [
+    "3.1"
+   ]
+  },
+  {
+   "from": "q-and-d",
+   "to": "auxiliary-field",
+   "says": "The field comes with the two primes.",
+   "claims": [
+    "3.2"
+   ]
+  },
+  {
+   "from": "prime-sum",
+   "to": "character",
+   "says": "Each character has a prime sum.",
+   "claims": [
+    "2.1"
+   ]
+  },
+  {
+   "from": "square-root-size",
+   "to": "unwanted",
+   "says": "A condition asks for square-root size of the prime sums of a set of unwanted characters.",
+   "claims": [
+    "3.3"
+   ]
+  },
+  {
+   "from": "pair",
+   "to": "square-root-size",
+   "says": "A suitable pair of primes gives prime sums of square-root size.",
+   "claims": [
+    "3.4"
+   ]
+  },
+  {
+   "from": "two-failures",
+   "to": "candidate",
+   "says": "A candidate works when it avoids the two failures.",
+   "claims": [
+    "3.5"
+   ]
+  },
+  {
+   "from": "coin",
+   "to": "two-failures",
+   "says": "The coin is the picture behind the count of the second failure.",
+   "claims": [
+    "list under step 3"
+   ],
+   "reading": true
+  },
+  {
+   "from": "identity",
+   "to": "prime-sum",
+   "says": "The identity combines the prime sums of all characters of the auxiliary field.",
+   "claims": [
+    "4.2"
+   ]
+  },
+  {
+   "from": "identity",
+   "to": "sum-in-classes",
+   "says": "The identity sets them equal to the weighted sum over primes minus its main term.",
+   "claims": [
+    "4.2"
+   ]
+  },
+  {
+   "from": "subgroup",
+   "to": "side-of-characters",
+   "says": "The sum over the subgroup leaves the side of the characters.",
+   "claims": [
+    "4.3"
+   ]
+  },
+  {
+   "from": "m",
+   "to": "side-of-characters",
+   "says": "The m sums minus their m main terms are at least m copies of the side of the characters, up to a small term.",
+   "claims": [
+    "4.3"
+   ]
+  },
+  {
+   "from": "list-of-numbers",
+   "to": "total-error",
+   "says": "The eleven conditions and four further statements bound the excess of the m sums by the total error.",
+   "claims": [
+    "5.1"
+   ]
+  },
+  {
+   "from": "first-condition",
+   "to": "first-lattice",
+   "says": "The first condition bounds the slope of the first lattice from above.",
+   "claims": [
+    "5.2"
+   ]
+  },
+  {
+   "from": "second-condition",
+   "to": "first-lattice",
+   "says": "The second condition bounds the same slope from below.",
+   "claims": [
+    "5.3"
+   ]
+  },
+  {
+   "from": "bridge-number",
+   "to": "further-lattices",
+   "says": "The bridge number lies below the slope of every further lattice.",
+   "claims": [
+    "5.4"
+   ]
+  },
+  {
+   "from": "bridge-number",
+   "to": "sum-in-classes",
+   "says": "The m weighted sums over primes are at most the bridge number plus a loss.",
+   "claims": [
+    "5.4"
+   ]
+  },
+  {
+   "from": "chain-of-conditions",
+   "to": "total-error",
+   "says": "The chain of the four conditions ends in m times the main term plus the total error.",
+   "claims": [
+    "5.4",
+    "5.5"
+   ]
+  },
+  {
+   "from": "bounds-on-maps",
+   "to": "second-condition",
+   "says": "The three bounds on the maps give the second condition.",
+   "claims": [
+    "8.1",
+    "8.2"
+   ]
+  },
+  {
+   "from": "top-place",
+   "to": "first-condition",
+   "says": "Each lift adds one main term, with one piece for each top place, to the right side of the first condition.",
+   "claims": [
+    "5.2",
+    "7.4"
+   ]
+  },
+  {
+   "from": "bound-for-one-lift",
+   "to": "first-condition",
+   "says": "The bound for one lift gives the error term of the first condition.",
+   "claims": [
+    "7.1"
+   ]
+  },
+  {
+   "from": "interlacing",
+   "to": "bound-for-one-lift",
+   "says": "Interlacing is one of the size conditions of the bound for one lift.",
+   "claims": [
+    "7.3"
+   ]
+  },
+  {
+   "from": "hook-product",
+   "to": "bound-for-one-lift",
+   "says": "The proof of the bound uses the hook product.",
+   "claims": [
+    "7.2",
+    "list under step 7"
+   ],
+   "reading": true
+  },
+  {
+   "from": "chain-of-lifts",
+   "to": "m",
+   "says": "The number m counts the lifts of one chain.",
+   "claims": [
+    "6.4"
+   ]
+  },
+  {
+   "from": "allowance",
+   "to": "total-error",
+   "says": "One part of the total error is m times the allowance.",
+   "claims": [
+    "9.1",
+    "9.2"
+   ]
+  },
+  {
+   "from": "two-parts",
+   "to": "total-error",
+   "says": "The division by a multiple of m leaves about x over m and about m.",
+   "claims": [
+    "list under step 9"
+   ],
+   "reading": true
+  },
+  {
+   "from": "range-for-m",
+   "to": "two-parts",
+   "says": "In the range for m both parts stay near the square root of x.",
+   "claims": [
+    "9.3"
+   ]
+  },
+  {
+   "from": "ceiling-for-wanted",
+   "to": "side-of-characters",
+   "says": "The bound for one copy of the side of the characters becomes the ceiling for the wanted characters.",
+   "claims": [
+    "4.4",
+    "9.4"
+   ]
+  },
+  {
+   "from": "ceiling-for-wanted",
+   "to": "square-root-size",
+   "says": "The prime sums of the unwanted characters that did not cancel are added, and they have square-root size.",
+   "claims": [
+    "3.3",
+    "9.4"
+   ]
+  },
+  {
+   "from": "ceiling-for-wanted",
+   "to": "ceiling",
+   "says": "This is the ceiling that the first station asked for.",
+   "claims": [
+    "2.3"
+   ]
+  }
+ ]
+}

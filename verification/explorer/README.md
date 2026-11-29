@@ -1,6 +1,7 @@
 # Proof spine explorer
 
-`index.html` shows the modules below `allChi` in two views and the argument of the proof in a third.
+`index.html` shows the modules below `allChi` in two views, the route of the proof in a third and
+the argument of the proof in a fourth.
 
 The landscape draws every module as a dot. A dot's place on the ground comes from a circle
 packing of the source folders, where a module's circle has its line count as area and a folder's
@@ -20,6 +21,17 @@ stand above the statements that may use them.
 The branches view walks the dominator tree of the import graph. A module sits under the nearest
 module that every chain of imports from the root to it passes through, so a branch holds the
 modules that only its top module needs.
+
+The Route tab follows the proof through the six stations of the Part 3 video of the series
+Predicting Primes. It shows the route that the strategy commentary writes as data in
+[`../strategy/route.json`](../strategy/route.json), with the text of the rows of the
+[list of claims](../strategy/CLAIMS.md) that each entry names, and nothing beyond them. A station
+lists its terms in plain words, each with its formula, the Lean declarations that state it and
+the rows behind it. A diagram draws the ties
+between the terms, one diagram for each group of terms that ties connect, and a list writes every
+tie out as a sentence. A station links to its module in the landscape, and the button Play the
+route plays the tour `tours/route.json`, which flies through the six stations. The route reads the
+Lean text of upstream commit 611ce0b6301, the text that the landscape shows.
 
 The Argument tab shows the skeleton of [`../skeleton`](../skeleton/README.md). It lists the 38
 largest steps of the proof as a tree, and for each step what its theorem states, its premises and
@@ -52,6 +64,7 @@ python3 -I verification/explorer/build_data.py       # about two minutes, 0.6 GB
 python3 -I verification/explorer/build_mountain.py   # about half a minute
 python3 -I verification/explorer/build_statements.py # about ten seconds on an Apple M4 Pro
 python3 -I verification/explorer/build_argument.py   # copies the readings of ../skeleton
+python3 -I verification/explorer/build_route.py      # copies the route of ../strategy and checks it
 cd verification/explorer && python3 -I -m http.server 8811 --bind 127.0.0.1
 ```
 
@@ -62,6 +75,11 @@ the name index the same way, 2.3 MB. `build_statements.py` reads every source fi
 the statements of 500 modules per file, 351 files and 93 MB in all, packed the same way. The page
 draws the landscape with WebGL in `mountain.js` and loads a tree chunk or a statement file only
 when it shows a module from it. `tour.js` plays the tours.
+
+`build_route.py` copies the route with the text of the rows of the list of claims and the lists
+under its tables. It writes nothing when an entry points nowhere, such as a module that the
+landscape lacks, a tie to a missing term, a cycle of ties or a row that the list of claims lacks,
+and it names each such fault. Run it again whenever `route.json` or `CLAIMS.md` changes.
 
 `build_statements.py` works on the text and does not run Lean. It ends a theorem's statement at
 the first `:=` outside brackets and splits it at the first colon outside brackets, so a rare

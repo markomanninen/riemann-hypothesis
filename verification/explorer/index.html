@@ -96,6 +96,25 @@ details{border-top:1px solid var(--rule);padding:6px 0}summary{cursor:pointer;mi
 .rd .guess{border-left:3px solid var(--rule);padding-left:10px;color:var(--mute)}
 .row.flat{cursor:default}.row.flat:hover{background:none}
 .row .t code{font-size:.9em}
+/* Route: the stations as a list, the terms of a station as rows, and the ties as a diagram in layers.
+   A tie runs from the lower edge of one term to the upper edge of the next, behind the terms. A layer
+   stays on one line, so that an arrow never seems to pass through a term of its own layer, and a
+   narrow screen breaks the names inside the terms instead. */
+.row .f{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.row .k{color:var(--pr);font-variant-numeric:tabular-nums;margin-right:6px}
+.tg{position:relative;margin:14px 0 8px;padding:4px 0}
+.tg+.tg{border-top:1px dashed var(--rule);padding-top:18px}
+.tg svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;color:var(--mute)}
+.tg-row{position:relative;z-index:1;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:8px;margin:0 0 30px}
+.tg-row:last-child{margin-bottom:0}
+.tn{flex:0 1 auto;min-width:min-content;min-height:44px;max-width:100%;padding:6px 12px;border:1px solid var(--pr);border-radius:22px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px;line-height:1.25;text-align:center}
+.tn small{display:block;font-size:12px;color:var(--mute);white-space:nowrap}
+.tn.ghost{border-style:dashed;border-color:var(--mute)}
+.tn[aria-current=true]{background:var(--pr);border-color:var(--pr);color:var(--bg)}
+.tn[aria-current=true] small{color:inherit}
+.tn:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+@media(max-width:520px){.tn{font-size:13px;padding:6px 9px}.tg-row{gap:6px}}
+.tie .t a{display:inline-block;padding:12px 0;margin:-12px 0}
 footer.band{padding-bottom:48px}
 #tip{position:fixed;z-index:1000;max-width:min(320px,calc(100vw - 16px));padding:6px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s}
 #tip.on{opacity:1}
@@ -147,6 +166,11 @@ footer.band{padding-bottom:48px}
     <p class="small mute" id="hint">Drag to turn the mountain or to move the map. Pinch or scroll to zoom, and tap twice to zoom in. Drag with two fingers, or with Shift held, to move the mountain.</p>
     <section id="sel" class="card"></section>
   </section>
+  <section id="view-route" hidden>
+    <p class="small mute" id="route-note"></p>
+    <nav class="hs" id="route-parts" aria-label="Stations of the route"></nav>
+    <section id="route-box" class="card rd"><p class="mute">Loading the route…</p></section>
+  </section>
   <section id="view-arg" hidden>
     <p class="small mute">The readings on this tab were written by a language model from the Lean text and checked by further runs of the same model. No mathematician has checked them.</p>
     <nav class="hs" id="arg-parts" aria-label="Parts of the argument view"></nav>
@@ -165,6 +189,7 @@ footer.band{padding-bottom:48px}
   <p>Selecting a module colours two sets. Orange marks every module it imports, directly or through other modules. Green marks every module that imports it in the same way. Selecting a ring shows that folder's modules alone.</p>
   <p>Under a selected module the page lists the module's statements. A statement is a declaration as the Lean source writes it, with the proof left out. For a theorem, the part marked given holds the objects and assumptions, and the part marked claim holds what the theorem says about them. A definition also shows what it is defined as. File variables are declared once in the file, and Lean adds to a statement those of them that the statement uses.</p>
   <p>The Argument tab shows the theorems that the proof passes through. A theorem gathers the declarations that the five main theorems depend on only by way of it, and the outline holds the 38 steps that gather at least 10,000. Two more steps pass that limit only when the declarations are counted from the compiled project, and the tab marks them. For each step the tab says what its Lean statement claims, as a language model read it, and it marks what a name only suggests. The Glossary and the record D7 open the definitions that those readings name most often. A scan of the source text finds the declarations, so the numbers are estimates. Each step also gives its count from the compiled project, which is exact.</p>
+  <p>The Route tab follows the proof of <code>allChi</code> through six stations, the stations of the Part 3 video of the series Predicting Primes. A station lists its terms in plain words, each with a formula where the list of claims of the strategy commentary gives one, the Lean declarations that state it and the rows of that list behind it. A diagram draws the ties between the terms, and every tie is also written out as a sentence. A term marked as a reading comes from a list under a table of the list of claims, so it is an explanation or an interpretation and not a claim about the Lean text. Show in landscape lights the module of a station on the mountain, and Play the route flies the camera through the six stations.</p>
   <p>The branches view is the dominator tree of the import graph. A module B sits under a module A when every chain of imports from the summit down to B passes through A. A branch therefore holds the modules that only its top module needs.</p>
   <p>Everything here is built from import lines and a text search of the sources. The search splits a statement at the first colon and the first <code>:=</code> outside brackets, so a rare layout can place the split wrongly, and the source link shows the original. A module shown here may still go unused by the proof terms. Which declarations the proof really uses will follow from the declaration graph of the Comparator export.</p>
 </footer>
@@ -177,6 +202,7 @@ const $=s=>document.querySelector(s), fmt=n=>n.toLocaleString('en-US'), esc=s=>S
 function pct(a,b){const v=100*a/b;return (v>0&&v<0.1?'under 0.1':v.toFixed(1))+' %'}
 function share(a,b){return b?Math.max(.4,100*a/b):0}
 function split(n){const k=n.lastIndexOf('.');return [n.slice(0,k),n.slice(k+1)]}
+const cap=s=>{s=String(s);return s.charAt(0).toUpperCase()+s.slice(1)};
 const M=window.Mountain, T=window.Tour, PAGE=40;
 /* ?stage=1920x1080 shows the plate alone at that size in pixels, drawn at ?scale= pixels per unit of layout. */
 const Q=new URLSearchParams(location.search), SIZE=/^(\d+)x(\d+)$/.exec(Q.get('stage')||''), SCALE=+Q.get('scale')||2;
@@ -243,20 +269,21 @@ function scroller(nav,buttons){nav.innerHTML=ARROW(-1)+`<div class="track">${but
   const s=t.querySelector('[aria-current=true]');if(s)t.scrollLeft=s.offsetLeft+s.offsetWidth-t.clientWidth+8;upd()}
 
 /* Tabs and routing */
-function drawTabs(){scroller($('#tabs'),[['mountain','Landscape','The mountain and the map of all modules'],['arg','Argument','The theorems that the proof passes through, with what each one states'],['tree','Branches','Lists of the branches that each module alone accounts for']]
+function drawTabs(){scroller($('#tabs'),[['mountain','Landscape','The mountain and the map of all modules'],['route','Route','The six stations of the route of the proof, with their terms in plain words and the ties between them'],['arg','Argument','The theorems that the proof passes through, with what each one states'],['tree','Branches','Lists of the branches that each module alone accounts for']]
   .map(([k,t,tip])=>`<button data-tab="${k}" aria-current="${k===tab}" data-tip="${tip}">${t}</button>`).join(''))}
-function setTab(t){tab=t;$('#view-mountain').hidden=t!=='mountain';$('#view-tree').hidden=t!=='tree';$('#view-arg').hidden=t!=='arg';drawTabs()}
+function setTab(t){tab=t;$('#view-mountain').hidden=t!=='mountain';$('#view-tree').hidden=t!=='tree';$('#view-arg').hidden=t!=='arg';$('#view-route').hidden=t!=='route';drawTabs()}
 function setHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}
 async function route(){const h=location.hash;let m;
   if((m=/^#m(\d+)$/.exec(h))){setTab('tree');await showTree(+m[1])}
   else if(h==='#tree'){setTab('tree');await showTree(cur)}
   else if((m=/^#(arg|d7|g|l(\d+)|g(\d+))$/.exec(h))){setTab('arg');await showArg(h.slice(1))}
+  else if(/^#(route(-\d+)?|term-[a-z0-9-]+)$/.test(h)){setTab('route');await showRoute(h.slice(1))}
   else if(h==='#how'){}
   else{setTab('mountain');try{await mountainReady}catch(e){return}
     if((m=/^#v(\d+)$/.exec(h))&&+m[1]<M.meta.modules)M.selectModule(+m[1],true);
     else if((m=/^#a(\d+)$/.exec(h))&&+m[1]<M.areas.length)M.selectArea(+m[1],true)}}
 /* Each view writes its heading anew when it changes, and the trail of the new heading gets its links then. */
-for(const id of ['#node','#arg'])new MutationObserver(()=>linkTrails($(id))).observe($(id),{childList:true});
+for(const id of ['#node','#arg','#route-box'])new MutationObserver(()=>linkTrails($(id))).observe($(id),{childList:true});
 addEventListener('hashchange',route);
 function go(i){if(tab==='mountain'){M.selectModule(i,true);$('.plate').scrollIntoView({block:'nearest'})}else location.hash='m'+i}
 
@@ -318,17 +345,25 @@ const look={
   area(name){const exact=M.areas.findIndex(a=>a.name===name);if(exact>=0)return exact;
     const hits=M.areas.map((a,i)=>a.name.endsWith('.'+name)?i:-1).filter(i=>i>=0);
     if(hits.length!==1)throw new Error('no single folder is named '+name);return hits[0]},
-  caption(id,k,n){const [ns,last]=split(names[id]);return {title:words(last),text:ns.split('.').map(words).join(' › ')+(n?' · module '+k+' of '+n:'')}}};
-async function loadTour(url){await Promise.all([mountainReady,namesReady]);const tour=await getJSON(url);M.clear();T.load(tour,look);return tour}
+  caption(id,k,n){const [ns,last]=split(names[id]);return {title:words(last),text:ns.split('.').map(words).join(' › ')+(n?' · module '+k+' of '+n:'')}},
+  /* The route of the Route tab. loadTour loads it before a tour that names a station or a term. */
+  route:null,
+  station(id){const s=look.route.st[id];if(!s)throw new Error('the route has no station '+id);
+    return {id:look.module(s.module),captions:{station:{title:'Station '+s.id+', '+s.name,body:s.hands_on}}}},
+  term(id){const t=look.route.tm[id];if(!t)throw new Error('the route has no term '+id);const at=look.station(t.station);
+    return {id:at.id,captions:{station:at.captions.station,term:{title:cap(t.name),body:t.formula||t.sentence}}}},
+  routeModules(){return look.route.stations.map(s=>look.module(s.module))}};
+async function loadTour(url){await Promise.all([mountainReady,namesReady]);const tour=await getJSON(url);
+  if((tour.steps||[]).some(s=>s.station||s.term||s.chain==='route'))look.route=await routeReady();
+  M.clear();T.load(tour,look);return tour}
+async function playTour(url){tourMsg('');try{await loadTour(url);T.play()}catch(err){tourMsg('The run did not start. '+esc(err.message)+'.')}}
 const clockText=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function tourMsg(html){const el=$('#tour-msg');el.hidden=!html;el.innerHTML=html||''}
 T.onTick=()=>{const on=!!T.tour;$('#tourbar').hidden=!on;$('#b-tour').ariaPressed=String(on);if(!on)return;
   $('#t-play').textContent=T.playing?'Pause':T.time>=T.duration?'Play again':'Play';
   $('#t-seek').value=Math.round(1000*T.time/T.duration);$('#t-time').textContent=clockText(T.time)+' of '+clockText(T.duration)};
 $('#b-tour').onclick=async e=>{const b=e.currentTarget;if(b.ariaDisabled==='true')return;if(T.tour){T.stop();return}
-  b.ariaDisabled='true';tourMsg('');
-  try{await loadTour(Q.get('tour')||'tours/longest-chain.json');T.play()}catch(err){tourMsg('The run did not start. '+esc(err.message)+'.')}
-  b.ariaDisabled='false'};
+  b.ariaDisabled='true';await playTour(Q.get('tour')||'tours/longest-chain.json');b.ariaDisabled='false'};
 $('#t-play').onclick=()=>T.playing?T.pause():T.play();
 $('#t-stop').onclick=()=>T.stop();
 $('#t-seek').oninput=e=>{T.pause();T.seek(T.duration*e.target.value/1000);T.onTick()};
@@ -346,6 +381,113 @@ async function stage(){const post=(path,body)=>fetch('/'+path,{method:'POST',bod
   catch(err){const text=err.message==='nowebgl'?'this browser has no WebGL':err.message;
     $('#plate-msg').hidden=false;$('#plate-msg').style.display='grid';$('#plate-msg').textContent='The tour did not run. '+text+'.';
     if(Q.has('record'))fetch('/fail',{method:'POST',body:text}).catch(()=>{})}}
+
+/* Route: the six stations of the route, their terms and the ties between the terms, from
+   verification/strategy/route.json. build_route.py copies it with the rows of the list of claims. */
+let ROUTE=null, routeHash='route';
+const routeReady=()=>ROUTE||(ROUTE=getJSON('data/route.json').then(r=>{r.st={};r.tm={};r.of={};r.out={};r.in={};r.part={};
+  for(const s of r.stations)r.st[s.id]=s;for(const p of r.parts)r.part[p.id]=p;
+  for(const t of r.terms){r.tm[t.id]=t;(r.of[t.station]??=[]).push(t)}
+  for(const t of r.ties){(r.out[t.from]??=[]).push(t);(r.in[t.to]??=[]).push(t)}return r}).catch(e=>{ROUTE=null;throw e}));
+/* Inline code of the list of claims as code, and its links as their text. */
+const md=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
+const andList=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs[xs.length-1];
+const dateText=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const listName=n=>n==='10'?'the supply of the premises':'step '+n;
+/* What an entry rests on, as a sentence. */
+function restsOn(cs){const rows=cs.filter(c=>/^\d/.test(c)),lists=cs.map(c=>/^list under step (\d+)$/.exec(c)).filter(Boolean).map(m=>'the list under the table of '+listName(m[1]));
+  const parts=[];if(rows.length)parts.push((rows.length===1?'row ':'rows ')+andList(rows)+' of the list of claims');parts.push(...lists);
+  return parts.length?'It rests on '+andList(parts)+'.':''}
+function claimBox(r,c){let m=/^list under step (\d+)$/.exec(c);
+  if(m){const l=r.lists[m[1]];if(!l)return '';return `<details><summary>The list under the table of ${listName(m[1])}, ${l.items.length===1?'one entry':l.items.length+' entries'}</summary>
+    <p class="small mute">The readings and the comparisons with the Lean text added these entries. Each is an explanation, an interpretation or a finding about the code.</p><ul>${l.items.map(x=>`<li>${md(x)}</li>`).join('')}</ul></details>`}
+  const row=r.rows[c];if(!row)return '';
+  return `<details><summary>Row ${esc(c)} of the list of claims</summary><p>${md(row.says)}</p>
+    <div class="lab">Declarations that state it</div><p>${md(row.lean)}</p><div class="lab">How much of the proof behind it was read</div><p>${md(row.read)}</p></details>`}
+/* The ties as a diagram. A term sits one layer below every term that ties to it, so every tie runs
+   downwards, and within a layer the terms stand near the terms that tie to them. Terms of another
+   station stand in dashed outline. */
+function layers(ids,edges){const L=new Map(ids.map(i=>[i,0]));
+  for(let k=0;k<ids.length;k++)for(const [a,b] of edges)if(L.get(b)<L.get(a)+1)L.set(b,L.get(a)+1);
+  const rows=[];for(const i of ids)(rows[L.get(i)]??=[]).push(i);const R=rows.filter(Boolean),pos=new Map();
+  R.forEach((row,j)=>{if(j){const at=i=>{const ps=edges.filter(e=>e[1]===i&&pos.has(e[0])).map(e=>pos.get(e[0]));return ps.length?ps.reduce((s,x)=>s+x,0)/ps.length:.5};row.sort((x,y)=>at(x)-at(y))}
+    row.forEach((i,k)=>pos.set(i,(k+.5)/row.length))});
+  return R}
+let graphs=0;
+/* The terms and ties split into the groups that ties connect, each drawn as a diagram of its own.
+   A group of one term has no tie. */
+function groups(ids,ties){const all=[...ids];for(const t of ties)for(const x of [t.from,t.to])if(!all.includes(x))all.push(x);
+  const up=new Map(all.map(x=>[x,x])),root=x=>{while(up.get(x)!==x)x=up.get(x);return x};
+  for(const t of ties)up.set(root(t.from),root(t.to));
+  const out=new Map();for(const x of all){const k=root(x);if(!out.has(k))out.set(k,[]);out.get(k).push(x)}
+  return [...out.values()].map(g=>({ids:g,ties:ties.filter(t=>g.includes(t.from))}))}
+function tieGraph(r,ids,ties,here,focus){const all=[...ids];for(const t of ties)for(const x of [t.from,t.to])if(!all.includes(x))all.push(x);
+  const edges=ties.map(t=>[t.from,t.to]);
+  return `<div class="tg" data-n="${++graphs}" data-edges="${esc(JSON.stringify(edges))}"><svg aria-hidden="true"></svg>${layers(all,edges).map(row=>`<div class="tg-row">${row.map(id=>{const t=r.tm[id],away=t.station!==here;
+    return `<button class="tn${away?' ghost':''}" data-id="${esc(id)}" data-route="term-${esc(id)}" aria-current="${id===focus}" data-tip="${id===focus?'The term shown on this page':(away?'A term of station '+t.station+'. ':'')+'Open the term '+esc(t.name)}">${esc(cap(t.name))}${away?`<small>station ${t.station}</small>`:''}</button>`}).join('')}</div>`).join('')}</div>`}
+function drawTies(box){const svg=box.querySelector('svg'),b=box.getBoundingClientRect();if(!box.isConnected||!b.width)return;const at={},n=box.dataset.n;
+  for(const el of box.querySelectorAll('.tn')){const q=el.getBoundingClientRect();at[el.dataset.id]={x:q.left-b.left+q.width/2,top:q.top-b.top,bottom:q.bottom-b.top}}
+  svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+  svg.innerHTML=`<defs><marker id="ah${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`+
+    JSON.parse(box.dataset.edges).map(([f,t])=>{const p=at[f],q=at[t];if(!p||!q)return '';const y1=p.bottom,y2=q.top-2,dy=Math.max(12,(y2-y1)/2);
+      return `<path d="M${p.x} ${y1}C${p.x} ${y1+dy} ${q.x} ${y2-dy} ${q.x} ${y2}" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah${n})"/>`}).join('')}
+const tieRO=new ResizeObserver(es=>{for(const e of es)drawTies(e.target)});
+function tieRows(r,ties,self){const nm=(id,first)=>{const s=esc(first?cap(r.tm[id].name):r.tm[id].name);return id===self?s:`<a href="#term-${esc(id)}" data-tip="Open the term ${esc(r.tm[id].name)}">${s}</a>`};
+  return `<div class="list">${ties.map(t=>`<div class="row flat tie"><span class="t">${nm(t.from,true)} → ${nm(t.to)}</span><span class="p">${esc(t.says)}${t.reading?' This tie is a reading, an explanation from a list under a table.':''} ${restsOn(t.claims)}</span></div>`).join('')}</div>`}
+const termRow=t=>`<div class="row" tabindex="0" role="link" data-route="term-${esc(t.id)}" data-tip="Open the term ${esc(t.name)}"><span class="t">${esc(cap(t.name))}</span>${t.reading?'<span class="n small mute">a reading</span>':''}<span class="p">${esc(t.sentence)}</span>${t.formula?`<span class="p f">${esc(t.formula)}</span>`:''}</div>`;
+function routeParts(r,cur){scroller($('#route-parts'),[['route','Overview','The four parts that the top theorem joins and the six stations in order'],...r.stations.map(s=>['route-'+s.id,'Station '+s.id,cap(s.name)])]
+  .map(([k,t,tip])=>`<button data-route="${k}" aria-current="${k===cur}" data-tip="${esc(tip)}">${t}</button>`).join(''))}
+async function showRoute(h){const el=$('#route-box');if(!ROUTE)el.innerHTML=prog('Loading the route');let r;
+  try{r=await routeReady()}catch(e){el.innerHTML='<p class="empty">The route did not load. Reload the page, and if it fails again, the file data/route.json is missing next to the page.</p>';return}
+  let m,s,t;tieRO.disconnect();
+  if((m=/^route-(\d+)$/.exec(h))&&!(s=r.st[m[1]]))h='route';
+  if((m=/^term-(.+)$/.exec(h))&&!(t=r.tm[m[1]]))h='route';
+  routeHash=h;
+  $('#route-note').innerHTML=`The route reads the Lean text that the landscape shows, commit 611ce0b6301 of the upstream repository. Upstream replaced that text on 25 November 2026 with a condensed edition, and <a href="${r.docs.replace(/strategy\/$/,'review/strategy-route-check/new-edition-comparison.md')}" target="_blank" rel="noopener">a comparison</a> places the nine steps on it. A language model wrote the route from the Lean text, and runs of models of two makers checked it against that text. No mathematician has checked it.`;
+  const pages=r.stations.length;
+  if(t){s=r.st[t.station];routeParts(r,'route-'+s.id);const ties=[...(r.in[t.id]||[]),...(r.out[t.id]||[])];
+    el.innerHTML=`<div class="ns"><a href="#route-${s.id}" data-tip="Open station ${s.id}">Station ${s.id}, ${esc(s.name)}</a></div><div class="name">${esc(cap(t.name))}</div>
+     <p>${esc(t.sentence)}</p>
+     ${t.formula?`<div class="lab">In ordinary notation</div><pre>${esc(t.formula)}</pre>`:''}
+     ${t.reading?'<p class="guess">This term comes from a list under a table of the list of claims. It is an explanation or an interpretation, and the rows of the tables say what the Lean text states.</p>':''}
+     <div class="lab">Lean declarations that state it</div>${t.lean.length?chips(t.lean,40):'<p class="small mute">The list of claims names no declaration for this term.</p>'}
+     <div class="lab">What it rests on</div><p class="small">${restsOn(t.claims)}</p>${t.claims.map(c=>claimBox(r,c)).join('')}
+     <h2>Ties</h2>
+     ${ties.length?`${tieGraph(r,[t.id],ties,t.station,t.id)}${tieRows(r,ties,t.id)}`:'<p class="empty">The route has no tie from or to this term.</p>'}
+     <div class="acts"><button class="btn" data-mod="${esc(s.module)}" data-tip="Show the module of station ${s.id} on the mountain, with what it rests on lit up">Show in landscape</button>
+      <button class="btn" data-route="route-${s.id}" data-tip="Go back to station ${s.id} and all its terms">Station ${s.id}</button></div>`;
+  }else if(s){routeParts(r,h);const k=r.stations.indexOf(s),terms=r.of[s.id]||[],mine=new Set(terms.map(x=>x.id));
+    const ties=r.ties.filter(x=>mine.has(x.from)||mine.has(x.to)),steps=r.steps.filter(x=>x.station===s.id),part=r.part[s.part];
+    const prev=r.stations[k-1],next=r.stations[k+1],gs=groups(terms.map(x=>x.id),ties),tied=gs.filter(g=>g.ties.length),lone=gs.filter(g=>!g.ties.length).map(g=>g.ids[0]);
+    el.innerHTML=`<div class="ns">Station ${s.id} of ${pages} · ${esc(part.name)}</div><div class="name">${esc(cap(s.name))}</div>
+     <div class="lab">What it hands on</div><p>${esc(s.hands_on)}</p>
+     <div class="lab">${steps.length===1?'Its step':'Its steps'} in the strategy commentary</div><ul>${steps.map(x=>`<li>Step ${x.n}, ${esc(x.name)}</li>`).join('')}</ul>
+     <div class="lab">Its module in the landscape</div><div class="ns">${ltrail(s.module)}</div>
+     <div class="acts"><button class="btn" data-mod="${esc(s.module)}" data-tip="Show the module of this station on the mountain, with what it rests on lit up">Show in landscape</button>
+      <button class="btn" data-mod="${esc(s.module)}" data-to="tree" data-tip="Open the module of this station in the Branches tab, with its statements in Lean">Open its module</button></div>
+     <h2>${terms.length} terms</h2><div class="list">${terms.map(termRow).join('')}</div>
+     <h2>Ties</h2>
+     ${ties.length?`<p class="small mute">An arrow runs from a term to the term that it ties to, and a term in dashed outline belongs to another station. Terms that no tie connects stand in separate diagrams.</p>${tied.map(g=>tieGraph(r,g.ids,g.ties,s.id)).join('')}${lone.length?`<p class="small mute">${cap(andList(lone.map(id=>esc(r.tm[id].name))))} ${lone.length===1?'has':'have'} no tie in the route.</p>`:''}${tieRows(r,tied.flatMap(g=>g.ties))}`:'<p class="empty">The route has no tie from or to the terms of this station.</p>'}
+     <div class="acts">${prev?`<button class="btn" data-route="route-${prev.id}" data-tip="Open station ${prev.id}, ${esc(prev.name)}">Station ${prev.id}</button>`:''}${next?`<button class="btn" data-route="route-${next.id}" data-tip="Open station ${next.id}, ${esc(next.name)}">Station ${next.id}</button>`:''}</div>`;
+  }else{routeParts(r,'route');const top=r.top;
+    el.innerHTML=`<h2 style="margin-top:0">One theorem joins four parts</h2>
+     <p>${esc(top.says)} The list of claims names ${andList(top.lean.map(x=>`<code>${esc(x)}</code>`))} for it. ${restsOn(top.claims)}</p>${top.claims.map(c=>claimBox(r,c)).join('')}
+     <div class="stats"><div class="stat"><b>${fmt(top.rests_on)}</b><span>declarations that the theorem joining the parts rests on</span></div>
+      <div class="stat"><b>${fmt(top.used_by_the_five_theorems)}</b><span>declarations that the five main theorems use, of ${fmt(top.declarations_in_the_project)} in the project</span></div></div>
+     <div class="list">${r.parts.map(p=>{const pr=r.premises.filter(x=>x.feeds===p.id);
+       return `<div class="row flat"><span class="t">${esc(cap(p.name))}</span><span class="n">${fmt(p.rests_on)} decl.</span><span class="p">${esc(p.says)} ${p.kind==='supply'?'It supplies what the route takes as given':'It is a link in the chain of the route'}, at ${p.stations.length===1?'station':'stations'} ${andList(p.stations)}.${pr.length?' It takes '+andList(pr.map(x=>`<code>${esc(x.id)}</code>, ${esc(x.name)}`))+(pr.length===1?', as a premise.':', as premises.'):''} ${restsOn(p.claims)}</span></div>`}).join('')}</div>
+     <p class="small mute">A count is the number of declarations that the part rests on in the exact graph of the compiled project, as the list of claims gives it on ${dateText(r.written)}.</p>
+     <h2>Six stations</h2>
+     <p>The stations follow the proof from the statement about zeros to the exponent one half, and each row says what its station hands on.</p>
+     <div class="list">${r.stations.map(x=>{const st=r.steps.filter(y=>y.station===x.id).map(y=>y.n);
+       return `<div class="row" tabindex="0" role="link" data-route="route-${x.id}" data-tip="Open station ${x.id} and its terms"><span class="t"><span class="k">${x.id}</span>${esc(cap(x.name))}</span><span class="n">${st.length===1?'step':'steps'} ${andList(st)}</span><span class="p">${esc(x.hands_on)}</span></div>`}).join('')}</div>
+     <div class="acts"><button class="btn" id="r-play" data-tip="Open the landscape and fly the camera through the modules of the six stations">Play the route</button></div>
+     <p class="small">The route is the file route.json of the strategy commentary, and it rests on <a href="${r.docs}CLAIMS.md" target="_blank" rel="noopener">the list of claims</a> and <a href="${r.docs}README.md" target="_blank" rel="noopener">the commentary</a>. This copy was made on ${dateText(r.built)}.</p>`;
+    $('#r-play').onclick=()=>{setTab('mountain');setHash('mountain');scrollTo({top:0});playTour('tours/route.json')}}
+  for(const g of el.querySelectorAll('.tg'))tieRO.observe(g);
+  /* A new page opens at its top, also when the link to it stood far down the page before. */
+  if(el.getBoundingClientRect().top<0)$('#route-parts').scrollIntoView({block:'start'});
+  setHash(h)}
 
 /* Argument: the skeleton of the proof with what each line states, the glossary and the record D7.
    build_argument.py writes the data from verification/skeleton. */
@@ -505,12 +647,13 @@ async function showTree(i){const slow=setTimeout(()=>{$('#node').innerHTML=prog(
     d.addEventListener('toggle',()=>{if(d.open&&!n)fill()});d.addEventListener('click',e=>{const b=e.target.closest('.more');if(b&&b.ariaDisabled!=='true'){b.ariaDisabled='true';fill()}})}
   await crumbs(i);setHash('m'+i)}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){location.hash=t.dataset.tab==='arg'?argHash:t.dataset.tab==='tree'?(treeShown?'m'+cur:'tree'):(M.sel?(M.sel.type==='area'?'a':'v')+M.sel.id:'mountain');return}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){location.hash=t.dataset.tab==='arg'?argHash:t.dataset.tab==='route'?routeHash:t.dataset.tab==='tree'?(treeShown?'m'+cur:'tree'):(M.sel?(M.sel.type==='area'?'a':'v')+M.sel.id:'mountain');return}
   const ar=e.target.closest('[data-arg]');if(ar){location.hash=ar.dataset.arg;return}
+  const ro=e.target.closest('[data-route]');if(ro){location.hash=ro.dataset.route;return}
   const mo=e.target.closest('[data-mod]');if(mo){openModule(mo.dataset.mod,mo.dataset.to);return}
   const a=e.target.closest('[data-area]');if(a){M.selectArea(+a.dataset.area,true);return}
   const g=e.target.closest('[data-go]');if(g){if(g.closest('#res'))go(+g.dataset.go);else location.hash='m'+g.dataset.go}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.row[data-go],.row[data-arg],.row[data-mod]');if(g)g.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.row[data-go],.row[data-arg],.row[data-mod],.row[data-route]');if(g)g.click()}});
 
 /* Search. The text matches a name whether or not it has the spaces, dots and underscores between the words. */
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(async()=>{const q=e.target.value.replace(/[\s._›\/]+/g,''),box=$('#res');

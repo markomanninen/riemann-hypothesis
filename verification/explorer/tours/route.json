@@ -1,0 +1,21 @@
+{
+  "title": "The six stations of the route, each with one of its terms",
+  "steps": [
+    {"view": "mountain", "move": 0, "hold": 2, "caption": {"title": "The route of the proof", "body": "Six stations lead from the statement about zeros to the exponent one half."}},
+    {"chain": "route", "move": 3, "hop": 2, "distance": 1.6, "turn": 2, "hold": 1, "caption": "station"},
+    {"station": "1", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "ceiling", "hold": 4, "caption": "term"},
+    {"hold": 5, "caption": {"title": "The step from the ceiling to the zeros", "given": "The ceiling holds on windows.", "claim": "No zero lies to the right of the line."}},
+    {"station": "2", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "pair", "hold": 4, "caption": "term"},
+    {"station": "3", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "m", "hold": 4, "caption": "term"},
+    {"station": "4", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "bridge-number", "hold": 4, "caption": "term"},
+    {"station": "5", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "hook-product", "hold": 4, "caption": "term"},
+    {"station": "6", "move": 3, "hold": 3, "caption": "station"},
+    {"term": "range-for-m", "hold": 4, "caption": "term"},
+    {"view": "mountain", "move": 4, "hold": 3}
+  ]
+}
