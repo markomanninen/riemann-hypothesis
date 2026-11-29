@@ -56,8 +56,10 @@ Three statements of the guest concern the content of the proof as a whole.
     Deligne's article of 1974, the class A of a known technique in a new use.
   - The old text has a folder `src/Development/EtaleCohomology/WeilConjectures` with 16 Lean
     files and a folder `src/Development/WeilBound` with 6,798. The commentary reads neither
-    folder, so this repository does not say what they prove or whether the route of the nine
-    steps uses them.
+    folder. A search of 29 November 2026, in the section on entry 3 of the timeline in
+    [`SEARCH.md`](../../novelty/SEARCH.md), found in them no theorem on the eigenvalues of the
+    Frobenius map and no statement of the identity, and found that the theorem under which the
+    nine steps lie rests on no declaration of either folder.
 - No one was close. The guest says that the proof is "much more on the extraordinary end" and
   that no one was "thinking along the same lines" (6:25 to 7:15). The literature search asks a
   different question, where each unit of the proof has a published source. Of the 20 entries of
@@ -91,8 +93,9 @@ Three statements of the guest concern the content of the proof as a whole.
 
 - A caution on uniqueness of the new mathematics. An episode that says which part of the proof
   is new has the guest's two candidates, the new proof of Deligne's work and its transport to
-  the integers. Both need a check against the Lean text before a script states them, starting
-  with the two folders named above.
+  the integers. The search named above did not find the first in the Lean text, so a script
+  can state both as the guest's words and the note's, and not as a finding about the Lean
+  text.
 - The comparison with a zero-knowledge proof. A proof that is known to be correct and tells
   nothing would "be completely unsatisfying" (14:00 to 14:35). This states the purpose of a
   reading guide to a formal proof.

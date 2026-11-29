@@ -449,7 +449,9 @@ The question comes from an interview. Numberphile published it on 27 November 20
 University of Oxford. By YouTube's automatic transcript he says from 5:20 to 6:10 that
 "within this proof" of the Riemann hypothesis "there's a actually remarkably simple proof" of
 Deligne's work "using completely different and new ideas", and that the new proof of the
-Riemann hypothesis carries that simple proof into the setting of the integers. Deligne's work
+Riemann hypothesis carries that simple proof into the setting of the integers. The transcript and
+a comparison of the interview with the nine steps are in
+[`numberphile-maynard-video-comparison.md`](../review/strategy-route-check/numberphile-maynard-video-comparison.md). Deligne's work
 is the bound of Weil and Deligne. The bound says that each eigenvalue of the Frobenius map on
 the cohomology of degree n of a smooth projective variety over a field of q elements has the
 absolute value q^(n/2). Weil proved it for curves and Deligne for every dimension. The
