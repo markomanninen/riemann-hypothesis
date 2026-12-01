@@ -63,10 +63,29 @@ Step 9 is the one change that touches the account of the exponent one half. In t
 two error terms of about x/m and about m met at m near √x. In the condensed edition only the
 term (log b)⁶/m depends on m, and the data choose m as the least power of 2 above √x
 (`exists_isLeast_two_pow_three_pow`). The bound improves with a larger m, so the exponent one
-half comes from the reason that m is not taken larger. This check did not find that reason.
-The ranks r near x⁵, the number of a-places near x¹¹ and the tower exponent with 2^s = m²² are
-all tied to m and x, and one of these ties is a candidate. The reading of station 6 has to find
-it.
+half comes from the reason that m is not taken larger.
+
+A reading at the upstream commit f38b36337eb of 1 December 2026 found that reason in the
+divisibility at the level N. The upper bound of Theorem A pays a loss at each prime p, and
+`sum_allowedLoss_mul_log_le` in `New/UpperBound/Size/Estimates.lean` requires that these losses,
+each weighted by log p, add up to at most the unit of loss f·a·(log b)³, where a = x·b. At the
+level N the loss is 2·m·f·b (`allowedLoss`), because the lift loses at most m·f·b powers of N per
+dimension of the source (`exists_colengthDvd_upIntegralForms_pow` in
+`New/UpperBound/Divisibility/LocalDivisibility.lean`). The level itself grows with m. It is chosen
+near N₋ = κ̄^m·(M·rd_E/2π)^(m−1)·b^(−15/2), so that log N cancels the excesses of the m lifts in the
+main inequality, and `log_N_mem_Icc` gives m·log b ≤ log N ≤ 30·m·log b. The term of N is therefore
+at most 60·m²·f·b·log b, and it has to stay below 4·f·x·b·(log b)²·log x₁. Both sides carry f and b,
+so the condition is m² ≤ x·log b·log x₁/15. With log b near x^ε and log x₁ near x^(ε/6), m can be
+at most about x^(1/2 + 7ε/12). The term (log b)⁶/m then gives at best the exponent −1/2 plus a
+multiple of ε.
+
+The exponent one half thus comes from a balance between two effects of m. The main inequality
+divides the error by m, and the loss at the level N grows like m², because both the loss per
+dimension and log N are proportional to m. The data take m as the least power of 2 above √x, and
+the bound at N holds with a margin of a few powers of log b and log x₁. The lower end √x ≤ m is
+also used elsewhere. `mul_rank_lt_two_pow` needs 2^s = m²² to exceed 2·l₀·(k·t + 1), which is
+about x¹⁰, and m ≥ √x gives m²² ≥ x¹¹. That use fixes the exponent 22 and does not limit m from
+above.
 
 ## The six stations
 
