@@ -11,11 +11,21 @@ reading for Part 4 of the video series. Part 3 of the series divides the proof i
 that it calls stations, and Part 4 deepens the first of them.
 
 A language model, Claude, read the Lean text on 29 November 2026 at the commit 506a1650003 of
-upstream main, which is the state of 28 November. On 1 December 2026 it checked the reading
-against the commit 8babfc73ee3 of upstream main, where five of the files read had changed. The
-changes rename one lemma, widen the range of one formula and give three proofs another route,
-and the passages below describe the text at 8babfc73ee3. Lean was not run, and no
-mathematician has checked this reading.
+the main branch of the project's repository on GitHub, `leanprover-community/riemann-hypothesis`.
+On 1 December 2026 it checked the reading against the commit 8babfc73ee3 of the same branch,
+where five of the files read had changed, and the passages below describe the edition at that
+commit. The changes are these:
+
+- The lemma on the Dirichlet series of λ is now `LSeriesHasSum_lambdaKResidueClass` and says
+  that the series converges absolutely.
+- The formula for the transform, `integral_primeRemainder`, holds for real part of s above 1 in
+  place of above 2.
+- Three proofs take another route, those of `quadTwist_ne_one`, `integral_primeRemainder` and
+  `ofReal_re_logDerivMean_one`.
+- The main theorem of `PrimeNumberTheorem.lean` is now `eventually_abs_primeRemainder_exp_le_inv_pow`.
+
+Lean was not run, so this reading does not confirm that Lean accepts the text at 8babfc73ee3.
+No mathematician has checked this reading.
 
 ## What was read
 
@@ -73,7 +83,7 @@ The sections below take the steps in the order 4, 3, 2, 1.
 
 ## The remainder and its Dirichlet series
 
-Fix a modulus q and a prime d that does not divide q. The weight is
+Fix a modulus q and an odd prime d that does not divide q. The weight is
 
     λ(n) = Λ(n)·(1 − (n/d))   for n ≡ 1 modulo q,   and λ(n) = 0 otherwise.
 
@@ -92,9 +102,12 @@ The Dirichlet series of λ is computed by two standard facts. The sum of ψ(n) o
 characters ψ modulo q is φ(q) when n ≡ 1 modulo q and 0 otherwise. The series of Λ(n)ψ(n)n^(−s)
 is −L′/L(s, ψ) for real part above 1. For a principal ψ the definition of E_ψ gives
 −L′/L = 1/(s − 1) − E_ψ′/E_ψ, and for every other character −L′/L = −E_ψ′/E_ψ. No twist is
-principal, because d is odd and does not divide q (`quadTwist_ne_one`). The proof shows that
-the twist has conductor equal to d times the conductor of ψ (`conductor_quadTwist`), and a
-character with conductor above 1 is not principal. The first fact gives
+principal, because d is odd and does not divide q (`quadTwist_ne_one`). For d = 2 the symbol
+(·/2) would be the principal character modulo 2, so the oddness is needed. The proof of
+`quadTwist_ne_one` uses that for an odd prime d the symbol (·/d) is a nontrivial character
+modulo d and therefore has conductor d. Since d does not divide q, the twist has conductor d
+times the conductor of ψ (`conductor_quadTwist`), which is at least 3, and a character with
+conductor above 1 is not principal. Hence −L′/L = −E′/E for every twist. The first fact gives
 λ(n) = (1/φ(q))·Σ_ψ Λ(n)ψ(n)(1 − (n/d)), and ψ(n)(n/d) is the value of the twist of ψ at n.
 The second fact turns the series of each term into −L′/L(s, ψ) + L′/L(s, twist of ψ). Exactly
 one ψ is principal, and it contributes the term 1/(s − 1). Summing over ψ therefore gives, for
@@ -111,31 +124,41 @@ which it calls `logDerivMean d q`, as
     Σ λ(n)·n^(−s) = s / (φ(q)·(s − 1)) + G_q(s).
 
 The two forms agree because s/(s − 1) − 1 = 1/(s − 1). The lemma
-`LSeriesHasSum_lambdaKResidueClass` states that the series converges absolutely to this value. The constant of the remainder is
-c_q = re G_q(1), and G_q is analytic at 1 because no E_ψ and no E of a twist vanishes there.
+`LSeriesHasSum_lambdaKResidueClass` states that the series converges absolutely to this value
+for real part of s above 1. The constant of the remainder is c_q = re G_q(1), and G_q is
+analytic at 1 because no E_ψ and no E of a twist vanishes there. The first item of the section
+on poles shows that G_q(1) is real, so c_q = G_q(1).
 
 ## The Laplace transform of the remainder
 
 In this document the transform of a function f(v) is the integral of f(v)·e^((1 − s)v) over v
-from 0 to infinity. The transform of the remainder is
+from 0 to infinity, which is the Laplace transform at s − 1. The transform of the remainder is
 
     T(s) = ∫₀^∞ R_q(e^v)·e^((1 − s)v) dv,
 
+and with x = e^v it is the integral of R_q(x)·x^(−s) over x from 1 to infinity.
+
 The lemma `integral_primeRemainder` gives its value for real part of s above 1. Its proof
-applies a general identity of the Tau Ceti library for the transform of a normalized Riesz sum,
-`TauCeti.hasLaplace_normalized_riesz_remainder`, which this reading did not open. The derivation
-below shows where the value comes from for real part of s above 2. There the integral converges
-absolutely, because |R_q(e^v)| is at most a constant times e^v for v ≥ 0
-(`abs_primeRemainder_exp_le`), and the value comes from partial summation. For k = 0 and k = 1 put
+applies an identity of Tau Ceti, an outside Lean library on which the formal text depends. The
+identity, `TauCeti.hasLaplace_normalized_riesz_remainder`, gives the transform of a first-order
+Riesz mean Σ_{n ≤ x} a_n·(1 − n/x) less its main terms, and here a_n = λ(n)/n, since
+λ(n)·(1/n − 1/x) = (λ(n)/n)·(1 − n/x). This reading did not open the file of that identity. The
+derivation below reaches the same value by partial summation for real part of s above 1.
+
+For k = 0 and k = 1 put
 
     S_k(y) = y^(−k) · Σ_{n ≤ y} λ(n)·n^(k − 1).
 
-Then R_q(x) = S_0(x) − S_1(x) − log x/φ(q) − c_q, and partial summation gives for each k
+Then R_q(x) = S_0(x) − S_1(x) − log x/φ(q) − c_q. Since λ(n) ≤ 2Λ(n), Chebyshev's bound gives
+S_0(e^v) = O(1 + v) and S_1(e^v) = O(1), so R_q(e^v) = O(1 + v), and every integral below
+converges absolutely for real part of s above 1. The Lean text records only the weaker bound
+that |R_q(e^v)| is at most a constant times e^v (`abs_primeRemainder_exp_le`). Write D(s) for
+the Dirichlet series Σ λ(n)·n^(−s). Partial summation gives for each k and real part of s above 1
 
-    Σ λ(n)·n^(−s) = (s + k − 1) · ∫₀^∞ S_k(e^v)·e^((1 − s)v) dv.
+    D(s) = (s + k − 1) · ∫₀^∞ S_k(e^v)·e^((1 − s)v) dv.
 
-Write D(s) for the Dirichlet series. The transforms of S_0 and
-S_1 are D(s)/(s − 1) and D(s)/s, the transform of v is 1/(s − 1)², and the transform of 1 is
+So the transforms of v ↦ S_0(e^v) and v ↦ S_1(e^v) are D(s)/(s − 1) and D(s)/s. The term
+log x/φ(q) is v/φ(q), the transform of v ↦ v is 1/(s − 1)², and the transform of v ↦ 1 is
 1/(s − 1). So
 
     T(s) = D(s)·( 1/(s − 1) − 1/s ) − 1/(φ(q)(s − 1)²) − c_q/(s − 1).
@@ -155,10 +178,13 @@ the half-plane of positive real part its poles can come from two places, the poi
 the poles of G_q. The third item below computes the residue.
 
 - At s = 1 the numerator G_q(s)/s − c_q vanishes, so there is no pole. The reason is that
-  G_q(1) is a real number and therefore equals c_q. The proof `ofReal_re_logDerivMean_one` shows
-  it without computing G_q(1). For real s above 1 the function G_q(s)/s − c_q is (s − 1) times
-  the transform of a real function, so it is real there. The function is continuous at s = 1,
-  so its value at 1 is the limit of real values from the right and is real.
+  G_q(1) is a real number, and since c_q is its real part, c_q = G_q(1). The lemma
+  `ofReal_re_logDerivMean_one` states that G_q(1) is real, and its proof argues as follows. For
+  real s above 1 the formula of `integral_primeRemainder` makes G_q(s)/s − c_q equal to
+  (s − 1) times the transform of the real function R_q(e^v), so it is real there. The function
+  is continuous at s = 1, so its value at 1 is the limit of real values from the right and is
+  real. The same follows without the transform, since D(s) is real for real s above 1 and
+  G_q(s) = D(s) − s/(φ(q)(s − 1)).
 - At a point ρ other than 1 each function E_ψ′/E_ψ is analytic or has a simple pole, and its
   residue is the order of E_ψ at ρ. So G_q has at most a simple pole at ρ with residue (n′(ρ) − n(ρ))/φ(q), where n(ρ)
   is the sum of the orders of the E_ψ at ρ over all ψ modulo q and n′(ρ) is the same sum for the
@@ -302,13 +328,16 @@ They say the following.
 | `New/Reduction/Zeros/PrimeNumberTheorem.lean` | The prime number theorem in arithmetic progressions with an error term that saves every power of the logarithm is a known result, a case of the Siegel–Walfisz theorem, Corollary 11.19 of Montgomery and Vaughan 2007. The form here has a fixed modulus and the smoothed sum of this station. |
 | `Lib/Analytic/QuadraticTwist.lean` | Zero density for quadratic twists by mean values over real characters is a known result, with Jutila 1975 and Heath-Brown 1995 as sources. The form here is a weak density bound for the twists of the characters of a fixed modulus, by a smoothed mean square of Jacobi symbol sums. The overview of the file adds that the proof needs only the Pólya–Vinogradov inequality where the literature uses the large sieve for real characters. |
 
-By these sections the station holds no result that the Lean text calls new. What is particular to
+None of these sections calls a result new, and the section of `Criterion.lean` does not call
+its criterion known either. What is particular to
 it is the form of the criterion. The twist enters the weight, the zeros of the twists enter the
 residue with a minus sign, and the choice of d with a zero-free box for the twists takes the
 place of a hypothesis on real zeros. The search of the literature in
-[`../../novelty/SEARCH.md`](../../novelty/SEARCH.md) classed the formal text as it stood before
-25 November, so its rows 2.1 to 2.3 do not describe this criterion, and the units of this
-station are still to be classed.
+[`../../novelty/SEARCH.md`](../../novelty/SEARCH.md) took the steps of the formal text as it
+stood before 25 November and classed each as a known result, a known technique in a new place,
+bookkeeping or without precedent found. This criterion first appears in the condensed edition
+of 25 November, so the rows 2.1 to 2.3 of that search do not describe it, and the steps of this
+station in the condensed edition are still to be classed.
 
 ## What stays unread
 
@@ -322,9 +351,12 @@ station are still to be classed.
   they take from Tau Ceti that the logarithmic derivative of a meromorphic function has a
   simple pole with residue equal to the order. This reading opened neither library.
 - The proof of `exists_entireL_quadTwist_ne_zero`, which is the second station.
-- The proofs of `New/Reduction/Zeros/PrimeNumberTheorem.lean`, which shows for an odd prime d
-  prime to q that R_q tends to 0 and so characterises the constant c_q. Its theorem is now
+- The proofs in `New/Reduction/Zeros/PrimeNumberTheorem.lean`. That file shows for an odd prime
+  d prime to q that |R_q(y)| is at most (log y)^(−B) for all large y and every natural number B,
+  which confirms that c_q is the constant term of the weighted count. Its main theorem, renamed
+  on 1 December from `eventually_abs_primeRemainder_le`, is
   `eventually_abs_primeRemainder_exp_le_inv_pow`.
-- The identity `TauCeti.hasLaplace_normalized_riesz_remainder`, on which the formula for the
-  transform rests.
-- Everything below `eventually_primeRemainder_natCast_le`, which is the other stations.
+- The identity `TauCeti.hasLaplace_normalized_riesz_remainder`, on which the Lean proof of the
+  formula for the transform rests. The derivation above checks the formula independently for
+  real part of s above 1.
+- Everything that `eventually_primeRemainder_natCast_le` rests on, which makes up stations 3 to 6.
